@@ -38,17 +38,20 @@
             cardSurface: '#1C182C',
             cardElevated: '#25203A',
             borderCyan: '#342B4F',
-            cyanElectric: '#FF8F4D',
-            cyanSoft: '#FD5596',
-            yellowHighlight: '#FF8F4D',
-            mintSuccess: '#3DDC97',
-            amberWarning: '#FF8F4D',
-            coralDanger: '#FD5596',
+            cyanElectric: '#38BDF8',
+            cyanSoft: '#7DD3FC',
+            yellowHighlight: '#FACC15',
+            mintSuccess: '#34D399',
+            amberWarning: '#FB923C',
+            coralDanger: '#F43F5E',
             textPrimary: '#F8F7FC',
             textSecondary: '#D3CCE3',
-            textMuted: '#9E94B8',
+            textMuted: '#A49BBD',
             textDim: '#6F668A',
-            warmTips: '#FF8F4D'
+            warmTips: '#FDBA74',
+            ahmed: '#38BDF8',
+            mostafa: '#FACC15',
+            violetX: '#A78BFA'
           },
           fontFamily: {
             cairo: ['Cairo', 'sans-serif'],
@@ -71,16 +74,16 @@
       --card-elevated: #25203A;
       --border-color: #342B4F;
       --ambient-glow: rgba(147, 58, 193, 0.36);
-      --cyan-electric: #FF8F4D;
-      --cyan-soft: #FD5596;
-      --cyan-dim: rgba(253, 85, 150, 0.18);
-      --yellow-hl: #FF8F4D;
-      --mint-success: #3DDC97;
-      --amber-warn: #FF8F4D;
-      --coral-danger: #FD5596;
+      --cyan-electric: #38BDF8;
+      --cyan-soft: #7DD3FC;
+      --cyan-dim: rgba(56, 189, 248, 0.18);
+      --yellow-hl: #FACC15;
+      --mint-success: #34D399;
+      --amber-warn: #FB923C;
+      --coral-danger: #F43F5E;
       --text-primary: #F8F7FC;
       --text-secondary: #D3CCE3;
-      --text-muted: #9E94B8;
+      --text-muted: #A49BBD;
       --text-dim: #6F668A;
       --warm-tips: #FF8F4D;
     }
@@ -289,6 +292,29 @@
       background: #FD5596;
     }
 
+    /* ===== Semantic color tones: each box type has its own clear color ===== */
+    .tone { border-radius: 1.25rem; border: 1.5px solid; }
+    .tone-ahmed   { background: linear-gradient(150deg, rgba(56,189,248,0.16), rgba(56,189,248,0.04)); border-color: rgba(56,189,248,0.45); }
+    .tone-mostafa { background: linear-gradient(150deg, rgba(250,204,21,0.16), rgba(250,204,21,0.04)); border-color: rgba(250,204,21,0.45); }
+    .tone-green   { background: linear-gradient(150deg, rgba(52,211,153,0.16), rgba(52,211,153,0.04)); border-color: rgba(52,211,153,0.45); }
+    .tone-rose    { background: linear-gradient(150deg, rgba(244,63,94,0.16), rgba(244,63,94,0.04)); border-color: rgba(244,63,94,0.45); }
+    .tone-violet  { background: linear-gradient(150deg, rgba(167,139,250,0.18), rgba(167,139,250,0.05)); border-color: rgba(167,139,250,0.45); }
+    .tone-orange  { background: linear-gradient(150deg, rgba(251,146,60,0.16), rgba(251,146,60,0.04)); border-color: rgba(251,146,60,0.45); }
+    .tone-neutral { background: rgba(255,255,255,0.035); border-color: rgba(255,255,255,0.10); }
+
+    .tile-icon { width: 3.1rem; height: 3.1rem; border-radius: 1rem; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; }
+    .action-tile { display: flex; align-items: center; gap: 0.75rem; padding: 0.95rem; text-align: right; min-height: 84px; transition: transform .15s ease, filter .15s ease; }
+    .action-tile:active { transform: scale(0.97); }
+    .action-tile:hover { filter: brightness(1.12); }
+
+    .section-title { display: flex; align-items: center; gap: .5rem; font-size: .95rem; font-weight: 900; color: var(--cream); }
+    .section-title::before { content: ''; width: .35rem; height: 1.05rem; border-radius: 9999px; background: linear-gradient(180deg, #A78BFA, #FD5596); }
+
+    .tx-row { position: relative; overflow: hidden; }
+    .tx-row::before { content: ''; position: absolute; top: 0; bottom: 0; right: 0; width: 4px; background: var(--bar, #6F668A); }
+    .chip { font-size: 10.5px; font-weight: 800; padding: 2px 8px; border-radius: 9999px; border: 1px solid; white-space: nowrap; }
+    .hint { font-size: 11px; color: var(--text-muted); line-height: 1.6; }
+
     @keyframes pulseDot {
       0%, 100% { transform: scale(1); opacity: 1; }
       50% { transform: scale(1.35); opacity: 0.65; }
@@ -321,15 +347,9 @@
 
       <!-- Ahmed Controller Badge + WhatsApp Quick Trigger -->
       <div class="flex items-center gap-2">
-        <div class="bg-bgPrimary px-2.5 py-1.5 rounded-xl border border-gold/40 flex items-center gap-1.5" title="أحمد هو المتحكم ومدير الحساب">
-          <button id="switchAhmedBtn" onclick="setActiveTraveler('ahmed')" class="px-2.5 py-1 rounded-lg text-xs font-black bg-burgundy text-cream flex items-center gap-1.5">
-            <span class="w-2 h-2 rounded-full bg-gold"></span>
-            <span id="headerAhmedName">أحمد</span>
-          </button>
-          <button id="switchMostafaBtn" onclick="openWhatsAppReportModal()" class="px-2.5 py-1 rounded-lg text-xs font-bold text-goldLight flex items-center gap-1.5" title="إرسال تقرير لمصطفى عبر واتساب">
-            <span class="w-2 h-2 rounded-full bg-mintSuccess"></span>
-            <span id="headerMostafaName">مصطفى</span>
-          </button>
+        <div class="flex items-center gap-1.5 text-[11px] font-black">
+          <span class="px-2 py-1 rounded-lg tone tone-ahmed text-ahmed" id="headerAhmedName">أحمد</span>
+          <span class="px-2 py-1 rounded-lg tone tone-mostafa text-mostafa" id="headerMostafaName">مصطفى</span>
         </div>
 
         <!-- Notifications Bell -->
@@ -351,189 +371,172 @@
     <!-- ================================================================== -->
     <section id="tab-home" class="space-y-5">
 
-      <!-- ULTRA-SIMPLE ONE-HANDED IPHONE BALANCE CARD + WHATSAPP REPORT TRIGGER -->
-      <div id="netBalanceBannerCard" class="cyber-card-glow p-5 space-y-4 text-center">
+      <!-- 1) WHO OWES WHOM — the single most important answer -->
+      <div id="netBalanceBannerCard" class="cyber-card-glow p-5 space-y-4">
         <div class="flex items-center justify-between text-xs">
-          <span class="text-xs font-bold text-textMuted">صافي الحساب</span>
-          <span id="tripDatesBadge" class="font-num text-goldLight hidden">2026-11-07 → 2026-11-13</span>
-          <span id="tripDayCounterBadge" class="text-xs font-bold text-goldLight"></span>
+          <span class="font-black text-cream">⚖️ الحساب بيننا الآن</span>
+          <span id="tripDayCounterBadge" class="chip tone-violet text-violetX"></span>
+          <span id="tripDatesBadge" class="hidden"></span>
         </div>
+        <h2 id="dashTripTitle" class="hidden"></h2>
+        <strong id="dashTravelersLabel" class="hidden"></strong>
 
-        <div class="py-2">
-          <h2 id="dashTripTitle" class="hidden">رحلتنا إلى القاهرة</h2>
-          <strong id="dashTravelersLabel" class="hidden">أحمد &amp; مصطفى</strong>
-          <p id="netBalanceStatement" class="text-2xl sm:text-3xl font-black text-cream">الحساب متعادل (0 EGP)</p>
-          <p id="netBalanceSubtext" class="text-xs text-textMuted mt-1"></p>
-        </div>
-
-        <div class="grid grid-cols-2 gap-3 text-sm">
-          <div class="bg-bgPrimary/90 p-3.5 rounded-2xl border border-gold/30">
-            <p class="text-xs text-gold">دفع أحمد</p>
-            <p id="bannerAhmedPaidShared" class="font-num text-lg font-black text-cream mt-0.5">0 EGP</p>
-            <span id="bannerAhmedShare" class="hidden">0</span>
+        <!-- Visual: debtor → amount → creditor -->
+        <div id="balanceFlowBox" class="tone tone-neutral p-4 text-center space-y-2">
+          <div class="flex items-center justify-center gap-2 sm:gap-4">
+            <span id="flowFromName" class="px-3 py-1.5 rounded-xl text-sm font-black tone">-</span>
+            <div class="flex flex-col items-center min-w-[110px]">
+              <span id="flowAmount" class="font-num text-3xl sm:text-4xl font-black text-cream">0</span>
+              <span class="text-[11px] text-textMuted font-bold">جنيه ← يدفعها</span>
+            </div>
+            <span id="flowToName" class="px-3 py-1.5 rounded-xl text-sm font-black tone">-</span>
           </div>
-          <div class="bg-bgPrimary/90 p-3.5 rounded-2xl border border-gold/30">
-            <p class="text-xs text-gold">دفع مصطفى</p>
-            <p id="bannerMostafaPaidShared" class="font-num text-lg font-black text-goldLight mt-0.5">0 EGP</p>
-            <span id="bannerMostafaShare" class="hidden">0</span>
-          </div>
+          <p id="netBalanceStatement" class="text-base sm:text-lg font-black text-cream">الحساب متعادل</p>
+          <p id="netBalanceSubtext" class="hint"></p>
         </div>
 
-        <!-- Giant One-Thumb iPhone Buttons: WhatsApp to Mostafa + Settle -->
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1">
-          <button onclick="openWhatsAppReportModal()" class="btn-whatsapp py-3.5 px-4 rounded-2xl text-sm font-black flex items-center justify-center gap-2">
-            <span>📲</span>
-            <span>إرسال الحساب لمصطفى</span>
+        <div class="grid grid-cols-2 gap-2.5">
+          <button onclick="openSettlementModal()" class="btn-cyan py-3.5 px-3 rounded-2xl text-sm font-black flex items-center justify-center gap-2">
+            <span>✅</span><span>سجّل تسوية</span>
           </button>
-          <div class="grid grid-cols-2 gap-2">
-            <button onclick="openSettlementModal()" class="btn-cyan py-3 px-3 rounded-2xl text-xs font-black flex items-center justify-center gap-1">
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
-              <span>تصفية الحساب</span>
-            </button>
-            <button onclick="openTransferModal('quick')" class="btn-surface py-3 px-3 rounded-2xl text-xs font-bold">
-              تحويل
-            </button>
-          </div>
-        </div>
-
-        <!-- Hidden/Compact Budget Holders to keep all IDs intact without cluttering screen -->
-        <div class="hidden">
-          <span id="dashBudgetFraction">0 / 0 EGP</span>
-          <div id="dashBudgetProgressBar"></div>
-          <p id="dashSharedSpent">0 EGP</p>
-          <p id="dashPersonalSpent">0 EGP</p>
-          <p id="dashRemainingBudget">0 EGP</p>
+          <button onclick="openWhatsAppReportModal()" class="btn-whatsapp py-3.5 px-3 rounded-2xl text-sm font-black flex items-center justify-center gap-2">
+            <span>📲</span><span>ابعت الحساب</span>
+          </button>
         </div>
       </div>
 
-      <!-- LARGE SAMSUNG ONE UI QUICK ACTION TILES (أيقونات كبيرة واضحة غير مزدحمة) -->
+      <!-- 2) EACH PERSON: what he paid vs. what he consumed -->
+      <div class="grid grid-cols-2 gap-3">
+        <div class="tone tone-ahmed p-3.5 space-y-2">
+          <div class="flex items-center gap-2">
+            <span class="w-8 h-8 rounded-xl bg-ahmed/25 text-ahmed flex items-center justify-center font-black text-sm" id="avatarAhmed">أ</span>
+            <span class="text-sm font-black text-ahmed" id="personAhmedName">أحمد</span>
+          </div>
+          <div>
+            <p class="hint">دفع من جيبه</p>
+            <p id="bannerAhmedPaidShared" class="font-num text-lg font-black text-cream">0 EGP</p>
+          </div>
+          <div>
+            <p class="hint">نصيبه من المصاريف</p>
+            <p id="bannerAhmedShare" class="font-num text-sm font-bold text-textSecondary">0 EGP</p>
+          </div>
+        </div>
+        <div class="tone tone-mostafa p-3.5 space-y-2">
+          <div class="flex items-center gap-2">
+            <span class="w-8 h-8 rounded-xl bg-mostafa/25 text-mostafa flex items-center justify-center font-black text-sm" id="avatarMostafa">م</span>
+            <span class="text-sm font-black text-mostafa" id="personMostafaName">مصطفى</span>
+          </div>
+          <div>
+            <p class="hint">دفع من جيبه</p>
+            <p id="bannerMostafaPaidShared" class="font-num text-lg font-black text-cream">0 EGP</p>
+          </div>
+          <div>
+            <p class="hint">نصيبه من المصاريف</p>
+            <p id="bannerMostafaShare" class="font-num text-sm font-bold text-textSecondary">0 EGP</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3) TRIP TOTALS STRIP -->
+      <div class="grid grid-cols-3 gap-2.5">
+        <div class="tone tone-violet p-3 text-center">
+          <p class="hint">إجمالي المصاريف</p>
+          <p id="homeTotalSpent" class="font-num text-base font-black text-violetX">0</p>
+        </div>
+        <div class="tone tone-orange p-3 text-center">
+          <p class="hint">مصاريف النهارده</p>
+          <p id="homeTodaySpent" class="font-num text-base font-black text-amberWarning">0</p>
+        </div>
+        <div class="tone tone-green p-3 text-center">
+          <p class="hint">عدد العمليات</p>
+          <p id="homeTxCount" class="font-num text-base font-black text-mintSuccess">0</p>
+        </div>
+      </div>
+
+      <!-- Hidden budget holders (kept for budget warnings logic) -->
+      <div class="hidden">
+        <span id="dashBudgetFraction"></span>
+        <div id="dashBudgetProgressBar"></div>
+        <p id="dashSharedSpent"></p>
+        <p id="dashPersonalSpent"></p>
+        <p id="dashRemainingBudget"></p>
+      </div>
+
+      <!-- 4) QUICK ACTIONS — each with its own color + one-line explanation -->
       <div class="space-y-3">
-        <div class="flex items-center justify-between px-1">
-          <h3 class="text-sm font-black text-cream flex items-center gap-2">
-            <span class="w-1.5 h-4 rounded-full bg-gold"></span>
-            الإجراءات السريعة
-          </h3>
-        </div>
-
-        <div id="quickActionsGrid" class="grid grid-cols-2 gap-3.5">
-          <button onclick="openExpenseModal()" class="samsung-tile group">
-            <div class="samsung-tile-icon">
-              <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4" d="M12 4v16m8-8H4"/></svg>
-            </div>
-            <span class="text-sm font-black text-cream">إضافة مصروف</span>
+        <h3 class="section-title">سجّل حاجة جديدة</h3>
+        <div id="quickActionsGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          <button onclick="openExpenseModal()" class="action-tile tone tone-violet">
+            <span class="tile-icon bg-violetX/25">🧾</span>
+            <span class="min-w-0">
+              <span class="block text-sm font-black text-cream">إضافة مصروف</span>
+              <span class="block hint">أكل، مواصلات، تذاكر… ومين دفع ومين عليه كام</span>
+            </span>
           </button>
 
-          <button onclick="openTransferModal('ahmed_to_mostafa')" class="samsung-tile group">
-            <div class="samsung-tile-icon">
-              <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4"/></svg>
-            </div>
-            <span class="text-sm font-black text-cream">أحمد أعطى مصطفى</span>
+          <button onclick="openTransferModal('ahmed_to_mostafa')" class="action-tile tone tone-ahmed">
+            <span class="tile-icon bg-ahmed/25">💸</span>
+            <span class="min-w-0">
+              <span class="block text-sm font-black text-cream"><span class="js-ahmed-name">أحمد</span> أعطى <span class="js-mostafa-name">مصطفى</span> فلوس</span>
+              <span class="block hint">سلفة أو كاش أو تحويل — مش مصروف</span>
+            </span>
           </button>
 
-          <button onclick="openTransferModal('mostafa_to_ahmed')" class="samsung-tile group">
-            <div class="samsung-tile-icon">
-              <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4" d="M16 17l-4 4m0 0l-4-4m4 4V3"/></svg>
-            </div>
-            <span class="text-sm font-black text-cream">مصطفى أعطى أحمد</span>
+          <button onclick="openTransferModal('mostafa_to_ahmed')" class="action-tile tone tone-mostafa">
+            <span class="tile-icon bg-mostafa/25">💰</span>
+            <span class="min-w-0">
+              <span class="block text-sm font-black text-cream"><span class="js-mostafa-name">مصطفى</span> أعطى <span class="js-ahmed-name">أحمد</span> فلوس</span>
+              <span class="block hint">سداد جزء من الحساب أو سلفة</span>
+            </span>
           </button>
 
-          <button id="quickTileSettlement" onclick="openSettlementModal()" class="samsung-tile group hidden">
-            <div class="samsung-tile-icon">
-              <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
-            </div>
-            <span class="text-sm font-black text-cream">تسجيل تسوية</span>
+          <button id="quickTileSettlement" onclick="openSettlementModal()" class="action-tile tone tone-green hidden">
+            <span class="tile-icon bg-mintSuccess/25">✅</span>
+            <span class="min-w-0">
+              <span class="block text-sm font-black text-cream">تسجيل تسوية</span>
+              <span class="block hint">قفل الحساب بعد ما الفلوس اتسلّمت</span>
+            </span>
           </button>
 
-          <button id="quickTileDailyReport" onclick="switchMainTab('more', 'settlements')" class="samsung-tile group hidden">
-            <div class="samsung-tile-icon">
-              <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4" d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
-            </div>
-            <span class="text-sm font-black text-cream">عرض التقرير اليومي</span>
-          </button>
-
-          <button onclick="openDestinationModal()" class="samsung-tile group">
-            <div class="samsung-tile-icon">
-              <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
-            </div>
-            <span class="text-sm font-black text-cream">إضافة مكان للزيارة</span>
+          <button id="quickTileDailyReport" onclick="switchMainTab('more', 'settlements')" class="action-tile tone tone-orange hidden">
+            <span class="tile-icon bg-amberWarning/25">📊</span>
+            <span class="min-w-0">
+              <span class="block text-sm font-black text-cream">تقرير الحساب</span>
+              <span class="block hint">ملخص الأرقام والتسويات السابقة</span>
+            </span>
           </button>
         </div>
       </div>
 
-      <!-- 7 FINANCIAL SUMMARY CARDS (مخفية افتراضياً مع إعداد إظهار في الإعدادات) -->
+      <!-- Optional detailed balances (toggle from settings) -->
       <details id="balancesSummaryDetails" class="cyber-card p-3.5 group hidden">
-        <summary class="cursor-pointer list-none flex items-center justify-between text-sm font-black text-goldLight">
-          <span>📊 تفاصيل الأرصدة والمحافظ</span>
-          <span class="text-xs text-gold">▾</span>
+        <summary class="cursor-pointer list-none flex items-center justify-between text-sm font-black text-cream">
+          <span>📊 تفاصيل الأرقام</span>
+          <span class="text-xs text-textMuted">اضغط للعرض ▾</span>
         </summary>
-        <div class="space-y-2 pt-3">
-        <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
-          <div class="cyber-card p-3 border-r-4 border-r-coralDanger">
-            <p class="text-xs text-textMuted">إجمالي المصاريف</p>
-            <p id="cardTotalExpenses" class="font-num text-lg font-bold text-textPrimary mt-1">0.00</p>
-          </div>
-
-          <div class="cyber-card p-3 border-r-4 border-r-mintSuccess">
-            <p class="text-xs text-textMuted">إجمالي الإيداعات</p>
-            <p id="cardTotalDeposits" class="font-num text-lg font-bold text-mintSuccess mt-1">0.00</p>
-          </div>
-
-          <div class="cyber-card p-3 border-r-4 border-r-amberWarning">
-            <p class="text-xs text-textMuted">إجمالي السحوبات</p>
-            <p id="cardTotalWithdrawals" class="font-num text-lg font-bold text-amberWarning mt-1">0.00</p>
-          </div>
-
-          <div class="cyber-card p-3 border-r-4 border-r-yellowHighlight">
-            <p class="text-xs text-textMuted">المبالغ المستحقة</p>
-            <p id="cardTotalDue" class="font-num text-lg font-bold text-yellowHighlight mt-1">0.00</p>
-          </div>
-
-          <div class="cyber-card p-3 border-r-4 border-r-cyanElectric">
-            <p class="text-xs text-textMuted">محفظة أحمد</p>
-            <p id="cardAhmedBalance" class="font-num text-lg font-bold text-cyanElectric mt-1">0.00</p>
-            <p id="cardAhmedCreditStatus" class="hidden"></p>
-          </div>
-
-          <div class="cyber-card p-3 border-r-4 border-r-cyanSoft">
-            <p class="text-xs text-textMuted">محفظة مصطفى</p>
-            <p id="cardMostafaBalance" class="font-num text-lg font-bold text-cyanSoft mt-1">0.00</p>
-            <p id="cardMostafaCreditStatus" class="hidden"></p>
-          </div>
-
-          <div class="cyber-card p-3 border-r-4 border-r-mintSuccess col-span-2 sm:col-span-4 lg:col-span-1">
-            <p class="text-xs text-textMuted">صافي التسوية</p>
-            <p id="cardNetSettlement" class="font-num text-lg font-bold text-yellowHighlight mt-1">0.00</p>
-            <p id="cardNetSettlementWho" class="text-[11px] text-warmTips mt-0.5">متعادل</p>
-          </div>
-        </div>
+        <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5 pt-3">
+          <div class="tone tone-violet p-3"><p class="hint">إجمالي المصاريف</p><p id="cardTotalExpenses" class="font-num text-base font-black text-violetX">0</p></div>
+          <div class="tone tone-green p-3"><p class="hint">إيداعات المحفظة المشتركة</p><p id="cardTotalDeposits" class="font-num text-base font-black text-mintSuccess">0</p></div>
+          <div class="tone tone-orange p-3"><p class="hint">سحب من المحفظة المشتركة</p><p id="cardTotalWithdrawals" class="font-num text-base font-black text-amberWarning">0</p></div>
+          <div class="tone tone-ahmed p-3"><p class="hint">صافي فلوس <span class="js-ahmed-name">أحمد</span></p><p id="cardAhmedBalance" class="font-num text-base font-black text-ahmed">0</p><p id="cardAhmedCreditStatus" class="hidden"></p></div>
+          <div class="tone tone-mostafa p-3"><p class="hint">صافي فلوس <span class="js-mostafa-name">مصطفى</span></p><p id="cardMostafaBalance" class="font-num text-base font-black text-mostafa">0</p><p id="cardMostafaCreditStatus" class="hidden"></p></div>
+          <div class="tone tone-rose p-3"><p class="hint">المبلغ المستحق</p><p id="cardTotalDue" class="font-num text-base font-black text-coralDanger">0</p><p id="cardNetSettlement" class="hidden"></p><p id="cardNetSettlementWho" class="text-[11px] text-textMuted">متعادل</p></div>
         </div>
       </details>
 
-      <!-- Recent Transactions + Upcoming Maadi Places Preview -->
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
-        <!-- Latest 5 Financial Operations -->
-        <div class="lg:col-span-7 cyber-card p-4 sm:p-5 space-y-3">
-          <div class="flex items-center justify-between">
-            <h3 class="text-base font-extrabold text-textPrimary flex items-center gap-2">
-              <span class="w-2 h-2 rounded-full bg-cyanElectric"></span>
-              أحدث المعاملات
-            </h3>
-            <button onclick="switchMainTab('expenses')" class="text-xs font-bold text-cyanElectric hover:underline">الكل ←</button>
-          </div>
-          <div id="homeRecentTransactionsList" class="space-y-2.5"></div>
+      <!-- 5) RECENT OPERATIONS -->
+      <div class="cyber-card p-4 space-y-3">
+        <div class="flex items-center justify-between">
+          <h3 class="section-title">آخر العمليات</h3>
+          <button onclick="switchMainTab('expenses')" class="text-xs font-bold text-violetX hover:underline">عرض الكل ←</button>
         </div>
-
-        <!-- Featured Cairo & Maadi Destinations + Today's Schedule -->
-        <div class="lg:col-span-5 cyber-card p-4 sm:p-5 space-y-3">
-          <div class="flex items-center justify-between">
-            <h3 class="text-base font-extrabold text-textPrimary flex items-center gap-2">
-              <span class="w-2 h-2 rounded-full bg-yellowHighlight"></span>
-              الأماكن المختارة
-            </h3>
-            <button onclick="switchMainTab('places')" class="text-xs font-bold text-cyanElectric hover:underline">الكل ←</button>
-          </div>
-          <div id="homeDestinationsPreview" class="space-y-2.5"></div>
+        <div class="flex flex-wrap gap-1.5 text-[10.5px]">
+          <span class="chip tone-violet text-violetX">🧾 مصروف</span>
+          <span class="chip tone-ahmed text-ahmed">💸 تحويل</span>
+          <span class="chip tone-green text-mintSuccess">✅ تسوية</span>
+          <span class="chip tone-orange text-amberWarning">🏦 محفظة</span>
         </div>
+        <div id="homeRecentTransactionsList" class="space-y-2"></div>
       </div>
 
     </section>
@@ -542,87 +545,89 @@
     <!-- SECTION 2: المصاريف (ADVANCED SHARED EXPENSE MANAGEMENT)           -->
     <!-- ================================================================== -->
     <section id="tab-expenses" class="space-y-3.5 hidden">
-      <!-- COMPACT DAILY / MONTHLY MODE SWITCHER (MOVED TO EXPENSES TAB) -->
-      <div class="cyber-card p-2.5 sm:p-3 space-y-2">
-        <div class="grid grid-cols-3 gap-1.5">
-          <button id="periodModeBtn-daily" onclick="setAccountingPeriodMode('daily')" class="py-2 px-2 rounded-xl text-xs font-black transition flex items-center justify-center gap-1.5 btn-cyan">
-            <span class="text-sm">📅</span>
-            <span>الحساب اليومي</span>
-          </button>
-          <button id="periodModeBtn-monthly" onclick="setAccountingPeriodMode('monthly')" class="py-2 px-2 rounded-xl text-xs font-black transition flex items-center justify-center gap-1.5 btn-surface">
-            <span class="text-sm">🗓️</span>
-            <span>الحساب الشهري</span>
-          </button>
-          <button id="periodModeBtn-all" onclick="setAccountingPeriodMode('all')" class="py-2 px-2 rounded-xl text-xs font-black transition flex items-center justify-center gap-1.5 btn-surface">
-            <span class="text-sm">📊</span>
-            <span>إجمالي الحساب</span>
-          </button>
+      <!-- Header + main actions -->
+      <div class="cyber-card p-3.5 space-y-3">
+        <div class="flex items-center justify-between gap-2">
+          <h2 class="section-title">العمليات والمصاريف</h2>
+          <button onclick="openExpenseModal()" class="btn-cyan px-3.5 py-2 rounded-xl text-xs font-black">+ مصروف جديد</button>
         </div>
+        <div class="grid grid-cols-3 gap-1.5">
+          <button onclick="openTransferModal('quick')" class="tone tone-ahmed py-2 rounded-xl text-[11px] font-black text-ahmed">💸 تحويل بيننا</button>
+          <button onclick="openWalletMoveModal()" class="tone tone-orange py-2 rounded-xl text-[11px] font-black text-amberWarning">🏦 المحفظة المشتركة</button>
+          <button onclick="openAdjustmentModal()" class="tone tone-rose py-2 rounded-xl text-[11px] font-black text-coralDanger">↩️ استرداد / تصحيح</button>
+        </div>
+      </div>
 
-        <!-- Compact Date / Month Picker Bar -->
-        <div class="flex flex-wrap items-center justify-between gap-2 bg-bgPrimary/90 px-2.5 py-2 rounded-xl border border-borderCyan">
-          <div class="flex items-center gap-1.5">
-            <span id="activePeriodBadgeLabel" class="text-[11px] font-extrabold text-goldLight">عرض حساب يوم:</span>
-            <input id="activeDayInput" type="date" onchange="onPeriodDateOrMonthChange()" class="input-cyber input-compact font-num w-auto" />
-            <button id="jumpToTodayBtn" type="button" onclick="jumpToTodayDate()" class="btn-surface py-1 px-2 rounded-lg text-[11px] font-extrabold text-goldLight">اليوم</button>
-            <input id="activeMonthInput" type="month" onchange="onPeriodDateOrMonthChange()" class="input-cyber input-compact font-num w-auto hidden" />
+      <!-- Period selector: the list AND the totals below follow it -->
+      <div class="cyber-card p-3 space-y-2.5">
+        <div class="grid grid-cols-3 gap-1.5">
+          <button id="periodModeBtn-daily" onclick="setAccountingPeriodMode('daily')" class="py-2 px-2 rounded-xl text-xs font-black transition btn-surface">📅 يوم</button>
+          <button id="periodModeBtn-monthly" onclick="setAccountingPeriodMode('monthly')" class="py-2 px-2 rounded-xl text-xs font-black transition btn-surface">🗓️ شهر</button>
+          <button id="periodModeBtn-all" onclick="setAccountingPeriodMode('all')" class="py-2 px-2 rounded-xl text-xs font-black transition btn-cyan">📊 كل الرحلة</button>
+        </div>
+        <div class="flex flex-wrap items-center gap-1.5">
+          <span id="activePeriodBadgeLabel" class="text-[11px] font-extrabold text-textSecondary">كل العمليات من أول الرحلة</span>
+          <input id="activeDayInput" type="date" onchange="onPeriodDateOrMonthChange()" class="input-cyber input-compact font-num w-auto hidden" />
+          <button id="jumpToTodayBtn" type="button" onclick="jumpToTodayDate()" class="btn-surface py-1 px-2 rounded-lg text-[11px] font-extrabold hidden">النهارده</button>
+          <input id="activeMonthInput" type="month" onchange="onPeriodDateOrMonthChange()" class="input-cyber input-compact font-num w-auto hidden" />
+        </div>
+        <div class="grid grid-cols-3 gap-2">
+          <div class="tone tone-violet p-2.5 text-center">
+            <p class="hint">مصاريف الفترة</p>
+            <strong id="activePeriodSpentDisplay" class="font-num text-sm font-black text-violetX">0</strong>
           </div>
-          <div class="text-left">
-            <span class="text-[10px] text-textMuted block leading-tight">مصروف الفترة المحددة</span>
-            <strong id="activePeriodSpentDisplay" class="font-num text-sm font-black text-cream">0.00 EGP</strong>
+          <div class="tone tone-ahmed p-2.5 text-center">
+            <p class="hint">دفع <span class="js-ahmed-name">أحمد</span></p>
+            <strong id="periodPaidAhmed" class="font-num text-sm font-black text-ahmed">0</strong>
+          </div>
+          <div class="tone tone-mostafa p-2.5 text-center">
+            <p class="hint">دفع <span class="js-mostafa-name">مصطفى</span></p>
+            <strong id="periodPaidMostafa" class="font-num text-sm font-black text-mostafa">0</strong>
           </div>
         </div>
       </div>
 
-      <!-- COMPACT EXPENSE MANAGEMENT & FILTERS CARD -->
-      <div class="cyber-card p-3 sm:p-3.5 space-y-2.5">
-        <div class="flex flex-wrap items-center justify-between gap-2">
-          <h2 class="text-base font-black text-textPrimary">المصاريف</h2>
-          <div class="flex flex-wrap items-center gap-1.5">
-            <button onclick="openExpenseModal()" class="btn-cyan px-3 py-1.5 rounded-lg text-[11px] font-extrabold">+ مصروف</button>
-            <button onclick="openTransferModal('quick')" class="btn-surface px-2.5 py-1.5 rounded-lg text-[11px] font-bold text-cyanSoft border-cyanSoft/40">⇄ تحويل</button>
-            <button onclick="openAdjustmentModal()" class="btn-surface px-2.5 py-1.5 rounded-lg text-[11px] font-bold text-yellowHighlight border-yellowHighlight/40">⚙ تعديل</button>
-          </div>
-        </div>
-
-        <!-- Compact Filters Bar -->
-        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-1.5 pt-2 border-t border-borderCyan">
-          <input id="txSearchInput" type="text" oninput="renderExpensesTab()" placeholder="بحث..." class="input-cyber input-compact col-span-2 sm:col-span-3 lg:col-span-1" />
-
+      <!-- Search & filters (folded to keep the screen simple) -->
+      <details class="cyber-card p-3">
+        <summary class="cursor-pointer list-none flex items-center justify-between text-xs font-black text-textSecondary">
+          <span>🔍 بحث وفلترة</span>
+          <span id="activeFiltersBadge" class="chip tone-neutral text-textMuted">بدون فلتر</span>
+        </summary>
+        <div class="grid grid-cols-2 gap-1.5 pt-3">
+          <input id="txSearchInput" type="text" oninput="renderExpensesTab()" placeholder="ابحث بالاسم أو الملاحظة..." class="input-cyber input-compact col-span-2" />
           <select id="txTypeFilter" onchange="renderExpensesTab()" class="input-cyber input-compact">
-            <option value="all">كل أنواع العمليات</option>
-            <option value="expense">المصروفات (مشتركة وشخصية)</option>
-            <option value="transfer">التحويلات الشخصية بين الطرفين</option>
-            <option value="settlement">التسويات المالية</option>
-            <option value="adjustment">التعديلات والمرتجعات</option>
+            <option value="all">كل الأنواع</option>
+            <option value="expense">مصاريف</option>
+            <option value="transfer">تحويلات بيننا</option>
+            <option value="settlement">تسويات</option>
+            <option value="deposit">إيداع في المحفظة</option>
+            <option value="withdrawal">سحب من المحفظة</option>
+            <option value="adjustment">استرداد / تصحيح</option>
           </select>
-
           <select id="txPayerFilter" onchange="renderExpensesTab()" class="input-cyber input-compact">
-            <option value="all">كل الدافعين / الأطراف</option>
+            <option value="all">أي حد دفع</option>
             <option value="ahmed">أحمد</option>
             <option value="mostafa">مصطفى</option>
             <option value="shared_wallet">المحفظة المشتركة</option>
           </select>
-
           <select id="txCategoryFilter" onchange="renderExpensesTab()" class="input-cyber input-compact">
             <option value="all">كل التصنيفات</option>
           </select>
-
           <select id="txSplitFilter" onchange="renderExpensesTab()" class="input-cyber input-compact">
-            <option value="all">كل طرق التقسيم</option>
-            <option value="50_50">50/50 – تقسيم بالتساوي</option>
-            <option value="ahmed_all">أحمد يتحمل الكل (شخصي/كامل)</option>
-            <option value="mostafa_all">مصطفى يتحمل الكل (شخصي/كامل)</option>
-            <option value="custom_pct">نسب مئوية مخصصة</option>
-            <option value="custom_fixed">مبالغ ثابتة مخصصة</option>
-            <option value="selected_only">مشاركون محددون فقط</option>
-            <option value="unequal">تقسيم غير متساوٍ</option>
+            <option value="all">أي طريقة تقسيم</option>
+            <option value="50_50">بالنص 50/50</option>
+            <option value="ahmed_all">على أحمد كله</option>
+            <option value="mostafa_all">على مصطفى كله</option>
+            <option value="custom_pct">نسب مئوية</option>
+            <option value="custom_fixed">مبالغ محددة</option>
+            <option value="selected_only">مشاركون محددون</option>
+            <option value="unequal">غير متساوي</option>
           </select>
         </div>
-      </div>
+      </details>
 
       <!-- Transactions List -->
-      <div id="expensesFullList" class="space-y-3"></div>
+      <div id="expensesFullList" class="space-y-2.5"></div>
     </section>
 
     <!-- ================================================================== -->
@@ -740,44 +745,17 @@
             </div>
           </div>
 
-          <!-- 9 Daily Financial Position Metrics -->
-          <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
-            <div class="bg-bgPrimary/90 p-3 rounded-xl border border-borderCyan">
-              <p class="text-[11px] text-textMuted">إجمالي مصاريف الفترة</p>
-              <p id="settleTotalExpenses" class="font-num text-base font-bold text-textPrimary mt-1">0.00 EGP</p>
-            </div>
-            <div class="bg-bgPrimary/90 p-3 rounded-xl border border-borderCyan">
-              <p class="text-[11px] text-textMuted">مصاريف دفعها أحمد</p>
-              <p id="settlePaidByAhmed" class="font-num text-base font-bold text-cyanElectric mt-1">0.00 EGP</p>
-            </div>
-            <div class="bg-bgPrimary/90 p-3 rounded-xl border border-borderCyan">
-              <p class="text-[11px] text-textMuted">مصاريف دفعها مصطفى</p>
-              <p id="settlePaidByMostafa" class="font-num text-base font-bold text-yellowHighlight mt-1">0.00 EGP</p>
-            </div>
-            <div class="bg-bgPrimary/90 p-3 rounded-xl border border-borderCyan">
-              <p class="text-[11px] text-textMuted">المصاريف المشتركة</p>
-              <p id="settleSharedExpenses" class="font-num text-base font-bold text-cyanSoft mt-1">0.00 EGP</p>
-            </div>
-            <div class="bg-bgPrimary/90 p-3 rounded-xl border border-borderCyan">
-              <p class="text-[11px] text-textMuted">المصاريف الشخصية</p>
-              <p id="settlePersonalExpenses" class="font-num text-base font-bold text-amberWarning mt-1">0.00 EGP</p>
-            </div>
-            <div class="bg-bgPrimary/90 p-3 rounded-xl border border-borderCyan">
-              <p class="text-[11px] text-textMuted">الأموال المحولة بين الطرفين</p>
-              <p id="settleTransferred" class="font-num text-base font-bold text-mintSuccess mt-1">0.00 EGP</p>
-            </div>
-            <div class="bg-bgPrimary/90 p-3 rounded-xl border border-borderCyan">
-              <p class="text-[11px] text-textMuted">الأموال المودعة بالمحفظة</p>
-              <p id="settleDeposited" class="font-num text-base font-bold text-mintSuccess mt-1">0.00 EGP</p>
-            </div>
-            <div class="bg-bgPrimary/90 p-3 rounded-xl border border-borderCyan">
-              <p class="text-[11px] text-textMuted">الأموال المسحوبة نقدياً</p>
-              <p id="settleWithdrawn" class="font-num text-base font-bold text-coralDanger mt-1">0.00 EGP</p>
-            </div>
-            <div class="bg-bgPrimary/90 p-3 rounded-xl border border-cyanElectric/50 col-span-2 lg:col-span-1">
-              <p class="text-[11px] text-cyanSoft font-bold">المبلغ المتبقي المستحق</p>
-              <p id="settleRemainingOwed" class="font-num text-base font-black text-yellowHighlight mt-1">0.00 EGP</p>
-            </div>
+          <p class="hint">الأرقام دي للفترة المختارة فوق. أما «المتبقي للتسوية» فهو دايماً عن الرحلة كلها.</p>
+          <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
+            <div class="tone tone-violet p-3"><p class="hint">إجمالي المصاريف</p><p id="settleTotalExpenses" class="font-num text-base font-black text-violetX">0</p></div>
+            <div class="tone tone-ahmed p-3"><p class="hint">مصاريف دفعها <span class="js-ahmed-name">أحمد</span></p><p id="settlePaidByAhmed" class="font-num text-base font-black text-ahmed">0</p></div>
+            <div class="tone tone-mostafa p-3"><p class="hint">مصاريف دفعها <span class="js-mostafa-name">مصطفى</span></p><p id="settlePaidByMostafa" class="font-num text-base font-black text-mostafa">0</p></div>
+            <div class="tone tone-neutral p-3"><p class="hint">مصاريف مشتركة (متقسمة)</p><p id="settleSharedExpenses" class="font-num text-base font-black text-cream">0</p></div>
+            <div class="tone tone-neutral p-3"><p class="hint">مصاريف على شخص واحد</p><p id="settlePersonalExpenses" class="font-num text-base font-black text-cream">0</p></div>
+            <div class="tone tone-green p-3"><p class="hint">فلوس اتحولت بيننا</p><p id="settleTransferred" class="font-num text-base font-black text-mintSuccess">0</p></div>
+            <div class="tone tone-orange p-3"><p class="hint">إيداع في المحفظة المشتركة</p><p id="settleDeposited" class="font-num text-base font-black text-amberWarning">0</p></div>
+            <div class="tone tone-orange p-3"><p class="hint">سحب من المحفظة المشتركة</p><p id="settleWithdrawn" class="font-num text-base font-black text-amberWarning">0</p></div>
+            <div class="tone tone-rose p-3"><p class="hint font-bold">المتبقي للتسوية (الرحلة كلها)</p><p id="settleRemainingOwed" class="font-num text-base font-black text-coralDanger">0</p></div>
           </div>
 
           <!-- Settlement Recommendation Banner + Confirm Button -->
@@ -809,9 +787,9 @@
       <div id="moreSub-wallets" class="space-y-5 hidden">
         <div class="cyber-card p-4 sm:p-5 space-y-4">
           <div class="flex flex-wrap items-center justify-between gap-3">
-            <h2 class="text-lg font-black text-textPrimary">المحافظ</h2>
+            <div><h2 class="text-lg font-black text-textPrimary">المحافظ</h2><p class="hint">المحفظة المشتركة: فلوس بنحطها سوا وندفع منها. كل واحد بيتحاسب على اللي حطه واللي اتصرف من نصيبه.</p></div>
             <div class="flex flex-wrap items-center gap-2">
-              <button onclick="openCustomWalletModal()" class="btn-surface px-3.5 py-2 rounded-xl text-xs font-bold">+ إنشاء محفظة مخصصة</button>
+              <button onclick="openWalletMoveModal()" class="btn-cyan px-3.5 py-2 rounded-xl text-xs font-black">🏦 إيداع / سحب</button>
             </div>
           </div>
 
@@ -920,7 +898,7 @@
           <div class="flex flex-wrap items-center justify-between gap-3">
             <h2 class="text-lg font-black text-textPrimary">فحص السيناريوهات المحاسبية</h2>
             <button onclick="runAllEightScenariosTest()" class="btn-cyan px-4 py-2.5 rounded-xl text-xs font-black">
-              ▶ تشغيل فحص السيناريوهات الـ 8 الآن
+              ▶ شغّل الاختبارات
             </button>
           </div>
           <div id="scenariosVerificationOutput" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
@@ -1176,21 +1154,21 @@
 
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
         <div class="sm:col-span-2">
-          <label class="block text-textSecondary font-bold mb-1">عنوان المصروف (اختياري)</label>
+          <label class="block text-textSecondary font-bold mb-1">اسم المصروف (اختياري)</label>
           <input id="expTitle" type="text" placeholder="مثال: عشاء مشويات على النيل في المعادي" class="input-cyber" />
         </div>
 
         <div>
-          <label class="block text-textSecondary font-bold mb-1">المبلغ بالجنيه المصري (EGP)</label>
+          <label class="block text-textSecondary font-bold mb-1">المبلغ (جنيه) *</label>
           <input id="expAmount" type="number" step="0.01" min="0" oninput="recalcSplitPreview()" placeholder="600" class="input-cyber font-num text-base font-bold text-cyanElectric" />
         </div>
 
         <div>
-          <label class="block text-textSecondary font-bold mb-1">من الذي دفع؟</label>
+          <label class="block text-textSecondary font-bold mb-1">مين دفع الفلوس؟</label>
           <select id="expPayer" onchange="recalcSplitPreview()" class="input-cyber">
-            <option value="ahmed">أحمد (من محفظته الشخصية)</option>
-            <option value="mostafa">مصطفى (من محفظته الشخصية)</option>
-            <option value="shared_wallet">المحفظة المشتركة للرحلة</option>
+            <option value="ahmed">أحمد (من جيبه)</option>
+            <option value="mostafa">مصطفى (من جيبه)</option>
+            <option value="shared_wallet">المحفظة المشتركة</option>
           </select>
         </div>
 
@@ -1221,16 +1199,14 @@
 
         <!-- Intelligent Splitting Engine Selector (7 Methods) -->
         <div class="sm:col-span-2 bg-bgPrimary p-3.5 rounded-xl border border-cyanElectric/40 space-y-3">
-          <label class="block text-cyanSoft font-extrabold text-xs">طريقة التقسيم</label>
+          <label class="block text-violetX font-extrabold text-xs">مين عليه المصروف ده؟</label>
 
           <select id="expSplitMethod" onchange="onSplitMethodChange()" class="input-cyber text-xs font-bold">
-            <option value="50_50">1. 50/50 – تقسيم بالتساوي بين أحمد ومصطفى</option>
-            <option value="ahmed_all">2. أحمد يتحمل كامل المبلغ (100% على أحمد / مصروف شخصي لأحمد)</option>
-            <option value="mostafa_all">3. مصطفى يتحمل كامل المبلغ (100% على مصطفى / مصروف شخصي لمصطفى)</option>
-            <option value="custom_pct">4. نسب مئوية مخصصة (Custom Percentage %)</option>
-            <option value="custom_fixed">5. مبالغ ثابتة مخصصة بالجنيه (Custom Fixed Amounts)</option>
-            <option value="selected_only">6. مشاركون محددون فقط (Selected Participants Only)</option>
-            <option value="unequal">7. تقسيم غير متساوٍ حر مع تسوية الفرق تلقائياً (Unequal Splitting)</option>
+            <option value="50_50">بالنص بيننا (50/50)</option>
+            <option value="ahmed_all">على أحمد كله (يخصه لوحده)</option>
+            <option value="mostafa_all">على مصطفى كله (يخصه لوحده)</option>
+            <option value="custom_pct">بنسبة مئوية (مثلاً 60% / 40%)</option>
+            <option value="custom_fixed">بمبالغ محددة لكل واحد</option>
           </select>
 
           <!-- Dynamic Inputs for Custom Splits -->
@@ -1267,7 +1243,7 @@
               <span class="text-textMuted">حصة مصطفى:</span>
               <strong id="previewMostafaShare" class="font-num text-yellowHighlight mr-1">0.00 EGP</strong>
             </div>
-            <div id="previewDebtEffect" class="text-mintSuccess font-bold">الأثر على الرصيد: متعادل</div>
+            <div id="previewDebtEffect" class="w-full text-mintSuccess font-bold pt-1 border-t border-borderCyan">الأثر على الحساب: لا شيء</div>
           </div>
         </div>
 
@@ -1318,17 +1294,18 @@
   <div id="transferModal" class="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm hidden items-center justify-center p-3">
     <div class="cyber-card-glow w-full max-w-md p-5 space-y-4">
       <div class="flex items-center justify-between border-b border-borderCyan pb-3">
-        <h3 class="text-lg font-black text-cyanSoft">تحويل بين الطرفين</h3>
+        <h3 class="text-lg font-black text-ahmed">💸 فلوس اتنقلت بيننا</h3>
         <button onclick="closeModal('transferModal')" class="text-textMuted hover:text-coralDanger text-xl font-bold">✕</button>
       </div>
       <div class="space-y-3 text-xs">
         <div>
-          <label class="block text-textSecondary font-bold mb-1">نوع العملية الشخصية</label>
+          <p class="hint tone tone-neutral p-2.5">استخدمها لما حد يدّي التاني كاش أو تحويل، أو يدفع حاجة تخص التاني لوحده. دي مش مصروف رحلة — بتغيّر بس مين عليه لمين.</p>
+          <label class="block text-textSecondary font-bold mb-1 mt-2">إيه اللي حصل؟</label>
           <select id="trSubtype" class="input-cyber font-bold">
-            <option value="ahmed_gave_mostafa">أحمد أعطى مصطفى مبلغاً نقدياً / تحويل</option>
-            <option value="mostafa_gave_ahmed">مصطفى أعطى أحمد مبلغاً نقدياً / تحويل</option>
-            <option value="ahmed_paid_for_mostafa">أحمد دفع بدل مصطفى (سداد التزام شخصي لمصطفى)</option>
-            <option value="mostafa_paid_for_ahmed">مصطفى دفع بدل أحمد (سداد التزام شخصي لأحمد)</option>
+            <option value="ahmed_gave_mostafa">أحمد أعطى مصطفى فلوس (كاش / تحويل)</option>
+            <option value="mostafa_gave_ahmed">مصطفى أعطى أحمد فلوس (كاش / تحويل)</option>
+            <option value="ahmed_paid_for_mostafa">أحمد دفع حاجة تخص مصطفى لوحده</option>
+            <option value="mostafa_paid_for_ahmed">مصطفى دفع حاجة تخص أحمد لوحده</option>
           </select>
         </div>
         <div>
@@ -1350,7 +1327,7 @@
       </div>
       <div class="flex justify-end gap-2 pt-2">
         <button onclick="closeModal('transferModal')" class="btn-surface px-4 py-2 rounded-xl text-xs font-bold">إلغاء</button>
-        <button onclick="saveTransferTransaction()" class="btn-cyan px-5 py-2 rounded-xl text-xs font-black">حفظ التحويل</button>
+        <button onclick="saveTransferTransaction()" class="btn-cyan px-5 py-2 rounded-xl text-xs font-black">حفظ</button>
       </div>
     </div>
   </div>
@@ -1359,31 +1336,32 @@
   <div id="adjustmentModal" class="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm hidden items-center justify-center p-3">
     <div class="cyber-card-glow w-full max-w-md p-5 space-y-4">
       <div class="flex items-center justify-between border-b border-borderCyan pb-3">
-        <h3 class="text-lg font-black text-yellowHighlight">تسوية يدوية / استرداد نقدي (Refund)</h3>
+        <h3 class="text-lg font-black text-coralDanger">↩️ استرداد فلوس / تصحيح الحساب</h3>
         <button onclick="closeModal('adjustmentModal')" class="text-textMuted hover:text-coralDanger text-xl font-bold">✕</button>
       </div>
       <div class="space-y-3 text-xs">
         <div>
-          <label class="block text-textSecondary font-bold mb-1">نوع التعديل المالي</label>
+          <label class="block text-textSecondary font-bold mb-1">نوع العملية</label>
           <select id="adjKind" class="input-cyber">
-            <option value="refund_to_ahmed">استرداد مبلغ (Refund) لصالح أحمد</option>
-            <option value="refund_to_mostafa">استرداد مبلغ (Refund) لصالح مصطفى</option>
-            <option value="credit_ahmed">تعديل رصيد مباشر: إضافة رصيد دائن لأحمد عند مصطفى</option>
-            <option value="credit_mostafa">تعديل رصيد مباشر: إضافة رصيد دائن لمصطفى عند أحمد</option>
+            <option value="refund_to_ahmed">رجع لأحمد فلوس من مصروف مشترك (تتقسم بالنص)</option>
+            <option value="refund_to_mostafa">رجع لمصطفى فلوس من مصروف مشترك (تتقسم بالنص)</option>
+            <option value="credit_ahmed">تصحيح: زوّد اللي لأحمد عند مصطفى</option>
+            <option value="credit_mostafa">تصحيح: زوّد اللي لمصطفى عند أحمد</option>
           </select>
+          <p class="hint mt-1.5">مثال استرداد: تذكرة اتلغت ورجعت فلوسها لأحمد ← المصاريف تقل، ونص المبلغ يتحسب لمصطفى.</p>
         </div>
         <div>
           <label class="block text-textSecondary font-bold mb-1">المبلغ (EGP) *</label>
           <input id="adjAmount" type="number" step="0.01" min="1" placeholder="100" class="input-cyber font-num text-base font-bold text-yellowHighlight" />
         </div>
         <div>
-          <label class="block text-textSecondary font-bold mb-1">سبب التعديل (يُحفظ في سجل التدقيق) *</label>
+          <label class="block text-textSecondary font-bold mb-1">السبب *</label>
           <input id="adjReason" type="text" placeholder="استرداد فرق تذكرة أو تصحيح فاتورة" class="input-cyber" />
         </div>
       </div>
       <div class="flex justify-end gap-2 pt-2">
         <button onclick="closeModal('adjustmentModal')" class="btn-surface px-4 py-2 rounded-xl text-xs font-bold">إلغاء</button>
-        <button onclick="saveAdjustmentTransaction()" class="btn-cyan px-5 py-2 rounded-xl text-xs font-black">توثيق التعديل</button>
+        <button onclick="saveAdjustmentTransaction()" class="btn-cyan px-5 py-2 rounded-xl text-xs font-black">حفظ</button>
       </div>
     </div>
   </div>
@@ -1397,7 +1375,7 @@
       </div>
       <div id="settlementModalBody" class="space-y-3 text-xs">
         <div class="bg-bgPrimary p-4 rounded-xl border border-cyanElectric/40 text-center space-y-1">
-          <p class="text-textMuted">الموقف المالي الحالي للتسوية:</p>
+          <p class="text-textMuted">الموقف الحالي:</p>
           <p id="modalSettleSummaryText" class="text-lg font-black text-yellowHighlight">-</p>
         </div>
         <div>
@@ -1409,19 +1387,19 @@
           </select>
         </div>
         <div>
-          <label class="block text-textSecondary font-bold mb-1">المبلغ المراد تسويته الآن (EGP)</label>
+          <label class="block text-textSecondary font-bold mb-1">المبلغ اللي اتدفع (EGP) — تقدر تكتب جزء منه</label>
           <input id="modalSettleAmount" type="number" step="0.01" min="1" class="input-cyber font-num text-base font-bold text-mintSuccess" />
         </div>
         <div class="grid grid-cols-2 gap-2">
           <div>
-            <label class="block text-textSecondary font-bold mb-1">الدافع في التسوية</label>
+            <label class="block text-textSecondary font-bold mb-1">مين دفع</label>
             <select id="modalSettleFrom" class="input-cyber">
               <option value="mostafa">مصطفى</option>
               <option value="ahmed">أحمد</option>
             </select>
           </div>
           <div>
-            <label class="block text-textSecondary font-bold mb-1">المستلم في التسوية</label>
+            <label class="block text-textSecondary font-bold mb-1">مين استلم</label>
             <select id="modalSettleTo" class="input-cyber">
               <option value="ahmed">أحمد</option>
               <option value="mostafa">مصطفى</option>
@@ -1683,6 +1661,45 @@
             <span>نسخ نص التقرير</span>
           </button>
         </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SHARED WALLET DEPOSIT / WITHDRAW MODAL -->
+  <div id="walletMoveModal" class="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm hidden items-center justify-center p-3">
+    <div class="cyber-card-glow w-full max-w-md p-5 space-y-4">
+      <div class="flex items-center justify-between border-b border-borderCyan pb-3">
+        <h3 class="text-lg font-black text-amberWarning">🏦 المحفظة المشتركة</h3>
+        <button onclick="closeModal('walletMoveModal')" class="text-textMuted hover:text-coralDanger text-xl font-bold">✕</button>
+      </div>
+      <div class="space-y-3 text-xs">
+        <p class="hint tone tone-neutral p-2.5">الرصيد الحالي للمحفظة: <strong id="walletMoveCurrentBalance" class="font-num text-amberWarning">0</strong>. اللي يحط فلوس بيتحسب له، واللي يسحب بيتحسب عليه.</p>
+        <div>
+          <label class="block text-textSecondary font-bold mb-1">العملية</label>
+          <select id="wmKind" class="input-cyber font-bold">
+            <option value="deposit">إيداع: حط فلوس في المحفظة</option>
+            <option value="withdrawal">سحب: أخد فلوس من المحفظة</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-textSecondary font-bold mb-1">مين؟</label>
+          <select id="wmWho" class="input-cyber">
+            <option value="ahmed">أحمد</option>
+            <option value="mostafa">مصطفى</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-textSecondary font-bold mb-1">المبلغ (جنيه) *</label>
+          <input id="wmAmount" type="number" step="0.01" min="1" placeholder="1000" class="input-cyber font-num text-base font-bold text-amberWarning" />
+        </div>
+        <div>
+          <label class="block text-textSecondary font-bold mb-1">ملاحظة (اختياري)</label>
+          <input id="wmNotes" type="text" placeholder="فلوس أول يوم" class="input-cyber" />
+        </div>
+      </div>
+      <div class="flex justify-end gap-2 pt-2">
+        <button onclick="closeModal('walletMoveModal')" class="btn-surface px-4 py-2 rounded-xl text-xs font-bold">إلغاء</button>
+        <button onclick="saveWalletMove()" class="btn-cyan px-5 py-2 rounded-xl text-xs font-black">حفظ</button>
       </div>
     </div>
   </div>
@@ -2258,7 +2275,7 @@
     }
 
     // ACCOUNTING PERIOD STATE ('daily' | 'monthly' | 'all')
-    let accountingPeriodMode = 'daily';
+    let accountingPeriodMode = 'all';
     let lastAutoTodayISO = getLocalTodayISO();
     let selectedDayFilter = lastAutoTodayISO;
     let selectedMonthFilter = getLocalCurrentMonthISO();
@@ -2331,8 +2348,8 @@
         const btn = document.getElementById(`periodModeBtn-${m}`);
         if (btn) {
           btn.className = (m === mode)
-            ? 'py-2 px-2 rounded-xl text-xs font-black transition flex items-center justify-center gap-1.5 btn-cyan'
-            : 'py-2 px-2 rounded-xl text-xs font-black transition flex items-center justify-center gap-1.5 btn-surface';
+            ? 'py-2 px-2 rounded-xl text-xs font-black transition btn-cyan'
+            : 'py-2 px-2 rounded-xl text-xs font-black transition btn-surface';
         }
       });
 
@@ -2344,17 +2361,17 @@
         dayInp.classList.remove('hidden');
         if (todayBtn) todayBtn.classList.remove('hidden');
         monthInp.classList.add('hidden');
-        lbl.textContent = 'عرض حساب يوم:';
+        lbl.textContent = 'اختار اليوم:';
       } else if (mode === 'monthly') {
         dayInp.classList.add('hidden');
         if (todayBtn) todayBtn.classList.add('hidden');
         monthInp.classList.remove('hidden');
-        lbl.textContent = 'عرض حساب شهر:';
+        lbl.textContent = 'اختار الشهر:';
       } else {
         dayInp.classList.add('hidden');
         if (todayBtn) todayBtn.classList.add('hidden');
         monthInp.classList.add('hidden');
-        lbl.textContent = 'عرض إجمالي الحساب الكلي';
+        lbl.textContent = 'كل العمليات من أول الرحلة';
       }
       renderAllViews();
     }
@@ -2383,14 +2400,15 @@
     // 5. CORE FINANCIAL ACCOUNTING ENGINE (EXACT INTEGER PIASTERS)
     // =========================================================================
     function computeTripFinancials(txList = appState.transactions, filterDateStr = null) {
-      const activeTxs = txList.filter((tx) => {
+      // Process in chronological order so the shared-wallet ownership is tracked correctly.
+      const activeTxs = sortTransactionsOldestFirst(txList.filter((tx) => {
         if (tx.status === 'reversed') return false;
         if (filterDateStr) {
           const txDate = (tx.occurredAt || '').slice(0, 10);
           return txDate === filterDateStr;
         }
         return true;
-      });
+      }));
 
       let totalExpensesPiasters = 0;
       let sharedExpensesPiasters = 0;
@@ -2405,6 +2423,7 @@
       let paidByAhmedSharedOnly = 0;
       let paidByMostafaSharedOnly = 0;
 
+      // Each person's total share (consumption) of ALL expenses, net of refunds.
       let ahmedTotalShareOfShared = 0;
       let mostafaTotalShareOfShared = 0;
 
@@ -2418,11 +2437,16 @@
 
       let totalTransfersPiasters = 0;
       let totalSettlementsPiasters = 0;
+      let totalRefundsPiasters = 0;
+
+      // Who owns the money sitting in the shared wallet (piasters).
+      let walletEquityAhmed = 0;
+      let walletEquityMostafa = 0;
 
       // Net balance from Ahmed's perspective:
-      // Positive => Mostafa owes Ahmed (أحمد له عند مصطفى)
-      // Negative => Ahmed owes Mostafa (مصطفى له عند أحمد)
-      // Zero     => Balanced (الحساب متعادل)
+      //   > 0  => Mostafa owes Ahmed
+      //   < 0  => Ahmed owes Mostafa
+      //   = 0  => balanced
       let ahmedNetCreditAgainstMostafaPiasters = 0;
 
       for (const tx of activeTxs) {
@@ -2432,62 +2456,72 @@
 
         if (tx.txType === 'expense') {
           totalExpensesPiasters += amt;
+          ahmedTotalShareOfShared += ahmedShare;
+          mostafaTotalShareOfShared += mostafaShare;
 
-          const isPersonalAhmed = (tx.splitMethod === 'ahmed_all' || (ahmedShare === amt && mostafaShare === 0));
-          const isPersonalMostafa = (tx.splitMethod === 'mostafa_all' || (mostafaShare === amt && ahmedShare === 0));
-          const isTrulyPersonal = !tx.isShared || isPersonalAhmed || isPersonalMostafa;
+          const isOnlyAhmed = (ahmedShare === amt && mostafaShare === 0);
+          const isOnlyMostafa = (mostafaShare === amt && ahmedShare === 0);
+          const isSinglePerson = isOnlyAhmed || isOnlyMostafa;
 
-          if (isTrulyPersonal && (isPersonalAhmed || isPersonalMostafa)) {
+          if (isSinglePerson) {
             personalExpensesPiasters += amt;
-            if (isPersonalAhmed) ahmedPersonalSpentPiasters += amt;
-            if (isPersonalMostafa) mostafaPersonalSpentPiasters += amt;
+            if (isOnlyAhmed) ahmedPersonalSpentPiasters += amt;
+            if (isOnlyMostafa) mostafaPersonalSpentPiasters += amt;
           } else {
             sharedExpensesPiasters += amt;
-            ahmedTotalShareOfShared += ahmedShare;
-            mostafaTotalShareOfShared += mostafaShare;
           }
 
           if (tx.payer === 'ahmed') {
             paidByAhmedAllExpenses += amt;
-            if (!isTrulyPersonal) paidByAhmedSharedOnly += amt;
-            // Ahmed paid amt; Mostafa's share of this expense is owed to Ahmed:
+            if (!isSinglePerson) paidByAhmedSharedOnly += amt;
+            // Ahmed paid; Mostafa's share is owed to Ahmed.
             ahmedNetCreditAgainstMostafaPiasters += mostafaShare;
           } else if (tx.payer === 'mostafa') {
             paidByMostafaAllExpenses += amt;
-            if (!isTrulyPersonal) paidByMostafaSharedOnly += amt;
-            // Mostafa paid amt; Ahmed's share of this expense is owed to Mostafa:
+            if (!isSinglePerson) paidByMostafaSharedOnly += amt;
+            // Mostafa paid; Ahmed's share is owed to Mostafa.
             ahmedNetCreditAgainstMostafaPiasters -= ahmedShare;
           } else if (tx.payer === 'shared_wallet') {
             paidBySharedWalletExpenses += amt;
-            // When paid by shared wallet, each traveler consumes their share from the shared pool.
-            // If their shared pool funding differs or shares are unequal, track via shared wallet equity:
-            // If shares are equal (200/200), net inter-personal debt shift is 0 unless unequal split.
-            const halfAmt = Math.round(amt / 2);
-            ahmedNetCreditAgainstMostafaPiasters += (mostafaShare - halfAmt);
+            // The wallet money is spent in proportion to who owns it.
+            const posA = Math.max(0, walletEquityAhmed);
+            const posM = Math.max(0, walletEquityMostafa);
+            const pool = posA + posM;
+            const fundedByAhmed = pool > 0 ? Math.round((amt * posA) / pool) : Math.round(amt / 2);
+            const fundedByMostafa = amt - fundedByAhmed;
+            walletEquityAhmed -= fundedByAhmed;
+            walletEquityMostafa -= fundedByMostafa;
+            // Ahmed's money that paid for more than Ahmed's own share is owed back to him.
+            ahmedNetCreditAgainstMostafaPiasters += (fundedByAhmed - ahmedShare);
           }
         } else if (tx.txType === 'deposit') {
           totalDepositsPiasters += amt;
-          if (tx.payer === 'ahmed') ahmedDepositsPiasters += amt;
-          if (tx.payer === 'mostafa') mostafaDepositsPiasters += amt;
+          if (tx.payer === 'ahmed') { ahmedDepositsPiasters += amt; walletEquityAhmed += amt; }
+          if (tx.payer === 'mostafa') { mostafaDepositsPiasters += amt; walletEquityMostafa += amt; }
         } else if (tx.txType === 'withdrawal') {
           totalWithdrawalsPiasters += amt;
-          if (tx.payer === 'ahmed') ahmedWithdrawalsPiasters += amt;
-          if (tx.payer === 'mostafa') mostafaWithdrawalsPiasters += amt;
+          // Withdraw from own money first; anything beyond that is the other person's money.
+          if (tx.payer === 'ahmed') {
+            ahmedWithdrawalsPiasters += amt;
+            const own = Math.min(amt, Math.max(0, walletEquityAhmed));
+            const fromOther = amt - own;
+            walletEquityAhmed -= own;
+            walletEquityMostafa -= fromOther;
+            ahmedNetCreditAgainstMostafaPiasters -= fromOther;
+          } else if (tx.payer === 'mostafa') {
+            mostafaWithdrawalsPiasters += amt;
+            const own = Math.min(amt, Math.max(0, walletEquityMostafa));
+            const fromOther = amt - own;
+            walletEquityMostafa -= own;
+            walletEquityAhmed -= fromOther;
+            ahmedNetCreditAgainstMostafaPiasters += fromOther;
+          }
         } else if (tx.txType === 'transfer') {
           totalTransfersPiasters += amt;
-          // If Ahmed gave Mostafa money or paid on Mostafa's behalf => Mostafa owes Ahmed more (+amt)
-          // If Mostafa gave Ahmed money or paid on Ahmed's behalf => Mostafa owes Ahmed less (-amt)
-          if (
-            tx.transferSubtype === 'ahmed_gave_mostafa' ||
-            tx.transferSubtype === 'ahmed_paid_for_mostafa' ||
-            tx.fromSlug === 'ahmed'
-          ) {
+          // Ahmed gave money / paid for Mostafa => Mostafa owes Ahmed more.
+          if (tx.fromSlug === 'ahmed' || tx.transferSubtype === 'ahmed_gave_mostafa' || tx.transferSubtype === 'ahmed_paid_for_mostafa') {
             ahmedNetCreditAgainstMostafaPiasters += amt;
-          } else if (
-            tx.transferSubtype === 'mostafa_gave_ahmed' ||
-            tx.transferSubtype === 'mostafa_paid_for_ahmed' ||
-            tx.fromSlug === 'mostafa'
-          ) {
+          } else if (tx.fromSlug === 'mostafa' || tx.transferSubtype === 'mostafa_gave_ahmed' || tx.transferSubtype === 'mostafa_paid_for_ahmed') {
             ahmedNetCreditAgainstMostafaPiasters -= amt;
           }
         } else if (tx.txType === 'settlement') {
@@ -2502,15 +2536,26 @@
             ahmedNetCreditAgainstMostafaPiasters += amt;
           } else if (tx.adjustmentKind === 'credit_mostafa') {
             ahmedNetCreditAgainstMostafaPiasters -= amt;
-          } else if (tx.adjustmentKind === 'refund_to_ahmed') {
-            totalExpensesPiasters = Math.max(0, totalExpensesPiasters - amt);
-          } else if (tx.adjustmentKind === 'refund_to_mostafa') {
-            totalExpensesPiasters = Math.max(0, totalExpensesPiasters - amt);
+          } else if (tx.adjustmentKind === 'refund_to_ahmed' || tx.adjustmentKind === 'refund_to_mostafa') {
+            // Refund of a shared (50/50) expense: total cost drops, each share drops by half,
+            // and whoever received the cash owes the other half of it.
+            const halfA = Math.floor(amt / 2);
+            const halfM = amt - halfA;
+            totalRefundsPiasters += amt;
+            totalExpensesPiasters -= amt;
+            sharedExpensesPiasters -= amt;
+            ahmedTotalShareOfShared -= halfA;
+            mostafaTotalShareOfShared -= halfM;
+            if (tx.adjustmentKind === 'refund_to_ahmed') {
+              ahmedNetCreditAgainstMostafaPiasters -= halfM;
+            } else {
+              ahmedNetCreditAgainstMostafaPiasters += halfA;
+            }
           }
         }
       }
 
-      // Compute Wallet Balances accurately
+      // Wallet movements (for the wallets screen)
       const walletMap = {};
       for (const w of appState.wallets) {
         walletMap[w.code] = {
@@ -2521,57 +2566,32 @@
           history: []
         };
       }
+      const moveWallet = (code, delta, tx) => {
+        const w = walletMap[code];
+        if (!w) return;
+        if (delta >= 0) w.depositsPiasters += delta; else w.withdrawalsPiasters += -delta;
+        w.currentBalancePiasters += delta;
+        w.history.unshift(tx);
+      };
+      const personalWallet = (slug) => (slug === 'ahmed' ? 'ahmed_personal' : 'mostafa_personal');
 
       for (const tx of activeTxs) {
         const amt = Math.round(Number(tx.amountPiasters) || 0);
         if (tx.txType === 'deposit') {
-          const targetCode = tx.walletCode || 'shared_wallet';
-          if (walletMap[targetCode]) {
-            walletMap[targetCode].depositsPiasters += amt;
-            walletMap[targetCode].currentBalancePiasters += amt;
-            walletMap[targetCode].history.push(tx);
-          }
-          const payerWallet = tx.payer === 'ahmed' ? 'ahmed_personal' : 'mostafa_personal';
-          if (walletMap[payerWallet]) {
-            walletMap[payerWallet].withdrawalsPiasters += amt;
-            walletMap[payerWallet].currentBalancePiasters -= amt;
-            walletMap[payerWallet].history.push(tx);
-          }
+          moveWallet(tx.walletCode || 'shared_wallet', amt, tx);
+          moveWallet(personalWallet(tx.payer), -amt, tx);
         } else if (tx.txType === 'withdrawal') {
-          const srcCode = tx.walletCode || 'shared_wallet';
-          if (walletMap[srcCode]) {
-            walletMap[srcCode].withdrawalsPiasters += amt;
-            walletMap[srcCode].currentBalancePiasters -= amt;
-            walletMap[srcCode].history.push(tx);
-          }
-          const recWallet = tx.payer === 'ahmed' ? 'ahmed_personal' : 'mostafa_personal';
-          if (walletMap[recWallet]) {
-            walletMap[recWallet].depositsPiasters += amt;
-            walletMap[recWallet].currentBalancePiasters += amt;
-            walletMap[recWallet].history.push(tx);
-          }
+          moveWallet(tx.walletCode || 'shared_wallet', -amt, tx);
+          moveWallet(personalWallet(tx.payer), amt, tx);
         } else if (tx.txType === 'expense') {
-          const wCode = tx.payer === 'shared_wallet'
-            ? 'shared_wallet'
-            : (tx.payer === 'ahmed' ? 'ahmed_personal' : 'mostafa_personal');
-          if (walletMap[wCode]) {
-            walletMap[wCode].withdrawalsPiasters += amt;
-            walletMap[wCode].currentBalancePiasters -= amt;
-            walletMap[wCode].history.push(tx);
-          }
+          moveWallet(tx.payer === 'shared_wallet' ? 'shared_wallet' : personalWallet(tx.payer), -amt, tx);
         } else if (tx.txType === 'transfer' || tx.txType === 'settlement') {
-          const fromW = tx.fromSlug === 'ahmed' ? 'ahmed_personal' : 'mostafa_personal';
-          const toW = tx.toSlug === 'ahmed' ? 'ahmed_personal' : 'mostafa_personal';
-          if (walletMap[fromW]) {
-            walletMap[fromW].withdrawalsPiasters += amt;
-            walletMap[fromW].currentBalancePiasters -= amt;
-            walletMap[fromW].history.push(tx);
-          }
-          if (walletMap[toW]) {
-            walletMap[toW].depositsPiasters += amt;
-            walletMap[toW].currentBalancePiasters += amt;
-            walletMap[toW].history.push(tx);
-          }
+          moveWallet(personalWallet(tx.fromSlug), -amt, tx);
+          // "Paid on behalf" went to a third party, not into the other person's pocket.
+          const isPaidOnBehalf = tx.transferSubtype === 'ahmed_paid_for_mostafa' || tx.transferSubtype === 'mostafa_paid_for_ahmed';
+          if (!isPaidOnBehalf) moveWallet(personalWallet(tx.toSlug), amt, tx);
+        } else if (tx.txType === 'adjustment' && (tx.adjustmentKind === 'refund_to_ahmed' || tx.adjustmentKind === 'refund_to_mostafa')) {
+          moveWallet(tx.adjustmentKind === 'refund_to_ahmed' ? 'ahmed_personal' : 'mostafa_personal', amt, tx);
         }
       }
 
@@ -2598,10 +2618,47 @@
         mostafaWithdrawalsPiasters,
         totalTransfersPiasters,
         totalSettlementsPiasters,
+        totalRefundsPiasters,
+        walletEquityAhmed,
+        walletEquityMostafa,
         ahmedNetCreditAgainstMostafaPiasters,
         absDebtPiasters,
         walletMap
       };
+    }
+
+    // Chronological order; ties keep their original order (stable sort).
+    function sortTransactionsOldestFirst(list) {
+      return [...list].sort((a, b) => {
+        const dtCmp = (a.occurredAt || '').localeCompare(b.occurredAt || '');
+        if (dtCmp !== 0) return dtCmp;
+        return (Number(a.createdAt) || 0) - (Number(b.createdAt) || 0);
+      });
+    }
+
+    // Escape user-entered text before putting it into HTML.
+    function esc(value) {
+      return String(value ?? '').replace(/[&<>"']/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
+    }
+
+    // How a single operation changes "who owes whom" (Ahmed's perspective, piasters).
+    // Shared-wallet expenses depend on wallet ownership, so they return null here.
+    function getTxNetEffect(tx) {
+      const amt = Math.round(Number(tx.amountPiasters) || 0);
+      if (tx.txType === 'expense') {
+        if (tx.payer === 'ahmed') return Math.round(Number(tx.shares?.mostafa) || 0);
+        if (tx.payer === 'mostafa') return -Math.round(Number(tx.shares?.ahmed) || 0);
+        return null;
+      }
+      if (tx.txType === 'transfer') return tx.fromSlug === 'ahmed' ? amt : -amt;
+      if (tx.txType === 'settlement') return tx.fromSlug === 'ahmed' ? amt : -amt;
+      if (tx.txType === 'adjustment') {
+        if (tx.adjustmentKind === 'credit_ahmed') return amt;
+        if (tx.adjustmentKind === 'credit_mostafa') return -amt;
+        if (tx.adjustmentKind === 'refund_to_ahmed') return -(amt - Math.floor(amt / 2));
+        if (tx.adjustmentKind === 'refund_to_mostafa') return Math.floor(amt / 2);
+      }
+      return null;
     }
 
     // =========================================================================
@@ -2611,166 +2668,201 @@
       const ahmedName = appState.trip.travelers.ahmed.name;
       const mostafaName = appState.trip.travelers.mostafa.name;
 
-      document.getElementById('headerAhmedName').textContent = ahmedName;
-      document.getElementById('headerMostafaName').textContent = mostafaName;
-      document.getElementById('headerTripSubtitle').textContent = appState.trip.name;
+      const setText = (id, txt) => { const el = document.getElementById(id); if (el) el.textContent = txt; };
+      setText('headerAhmedName', ahmedName);
+      setText('headerMostafaName', mostafaName);
+      setText('personAhmedName', ahmedName);
+      setText('personMostafaName', mostafaName);
+      setText('avatarAhmed', (ahmedName || 'أ').trim().charAt(0));
+      setText('avatarMostafa', (mostafaName || 'م').trim().charAt(0));
+      setText('headerTripSubtitle', appState.trip.name);
+      document.querySelectorAll('.js-ahmed-name').forEach((el) => { el.textContent = ahmedName; });
+      document.querySelectorAll('.js-mostafa-name').forEach((el) => { el.textContent = mostafaName; });
 
       const unreadCount = appState.notifications.filter((n) => !n.isRead).length;
       const badge = document.getElementById('unreadNotifCount');
-      badge.textContent = unreadCount;
-      badge.style.display = unreadCount > 0 ? 'flex' : 'none';
+      if (badge) {
+        badge.textContent = unreadCount > 99 ? '99+' : unreadCount;
+        badge.style.display = unreadCount > 0 ? 'flex' : 'none';
+      }
+    }
+
+    function getTripDayLabel() {
+      const start = new Date(`${appState.trip.startDate}T12:00:00`);
+      const end = new Date(`${appState.trip.endDate}T12:00:00`);
+      const today = new Date(`${getLocalTodayISO()}T12:00:00`);
+      const DAY = 1000 * 60 * 60 * 24;
+      const totalDays = Math.max(1, Math.round((end - start) / DAY) + 1);
+      if (isNaN(totalDays)) return '';
+      if (today < start) return `باقي ${Math.round((start - today) / DAY)} يوم على الرحلة`;
+      if (today > end) return `الرحلة خلصت (${totalDays} أيام)`;
+      return `اليوم ${Math.round((today - start) / DAY) + 1} من ${totalDays}`;
     }
 
     function renderDashboard() {
       const periodTxs = getPeriodFilteredTransactions();
       const periodFin = computeTripFinancials(periodTxs, null);
       const fin = computeTripFinancials(appState.transactions, null);
+      const todayFin = computeTripFinancials(appState.transactions, getLocalTodayISO());
       const ahmedName = appState.trip.travelers.ahmed.name;
       const mostafaName = appState.trip.travelers.mostafa.name;
+      const setText = (id, txt) => { const el = document.getElementById(id); if (el) el.textContent = txt; };
 
-      const periodSpentEl = document.getElementById('activePeriodSpentDisplay');
-      if (periodSpentEl) {
-        periodSpentEl.textContent = formatEGP(periodFin.totalExpensesPiasters);
-      }
+      // Period totals (expenses tab)
+      setText('activePeriodSpentDisplay', formatEGP(periodFin.totalExpensesPiasters));
+      setText('periodPaidAhmed', formatEGP(periodFin.paidByAhmedAllExpenses));
+      setText('periodPaidMostafa', formatEGP(periodFin.paidByMostafaAllExpenses));
 
-      document.getElementById('dashTripTitle').textContent = appState.trip.name;
-      document.getElementById('dashTravelersLabel').textContent = `${ahmedName} & ${mostafaName}`;
-      document.getElementById('tripDatesBadge').textContent = `${formatDateRTL(appState.trip.startDate)} ← ${formatDateRTL(appState.trip.endDate)}`;
+      setText('dashTripTitle', appState.trip.name);
+      setText('dashTravelersLabel', `${ahmedName} & ${mostafaName}`);
+      setText('tripDatesBadge', `${formatDateRTL(appState.trip.startDate)} ← ${formatDateRTL(appState.trip.endDate)}`);
+      setText('tripDayCounterBadge', getTripDayLabel());
 
-      const start = new Date(appState.trip.startDate);
-      const end = new Date(appState.trip.endDate);
-      const totalDays = Math.max(1, Math.round((end - start) / (1000 * 60 * 60 * 24)) + 1);
-      const todayRef = new Date(`${getLocalTodayISO()}T12:00:00`);
-      const currentDay = Math.min(totalDays, Math.max(1, Math.round((todayRef - start) / (1000 * 60 * 60 * 24)) + 1));
-      document.getElementById('tripDayCounterBadge').textContent = `اليوم ${currentDay} من ${totalDays} أيام`;
-
-      // Budget Metrics
-      const totalBudgetP = appState.trip.totalBudgetPiasters;
-      const remBudgetP = totalBudgetP - fin.totalExpensesPiasters;
+      // Budget (kept for warnings)
+      const totalBudgetP = appState.trip.totalBudgetPiasters || 0;
       const pctUsed = totalBudgetP > 0 ? Math.min(100, Math.round((fin.totalExpensesPiasters / totalBudgetP) * 100)) : 0;
+      setText('dashBudgetFraction', `${formatEGP(fin.totalExpensesPiasters, false)} / ${formatEGP(totalBudgetP)} (${pctUsed}%)`);
+      setText('dashSharedSpent', formatEGP(fin.sharedExpensesPiasters));
+      setText('dashPersonalSpent', formatEGP(fin.personalExpensesPiasters));
+      setText('dashRemainingBudget', formatEGP(totalBudgetP - fin.totalExpensesPiasters));
 
-      document.getElementById('dashBudgetFraction').textContent = `${formatEGP(fin.totalExpensesPiasters, false)} / ${formatEGP(totalBudgetP)} (${pctUsed}%)`;
-      const bar = document.getElementById('dashBudgetProgressBar');
-      bar.style.width = `${pctUsed}%`;
-      bar.className = pctUsed >= appState.trip.budgetWarningPct
-        ? 'h-full bg-gradient-to-l from-amberWarning to-coralDanger transition-all duration-300'
-        : 'h-full bg-gradient-to-l from-cyanElectric to-mintSuccess transition-all duration-300';
-
-      document.getElementById('dashSharedSpent').textContent = formatEGP(fin.sharedExpensesPiasters);
-      document.getElementById('dashPersonalSpent').textContent = formatEGP(fin.personalExpensesPiasters);
-      document.getElementById('dashRemainingBudget').textContent = formatEGP(remBudgetP);
-
-      // Dynamic Financial Balance Statement
+      // WHO OWES WHOM
       const netP = fin.ahmedNetCreditAgainstMostafaPiasters;
       const stmtEl = document.getElementById('netBalanceStatement');
       const subEl = document.getElementById('netBalanceSubtext');
-      const cardNetWho = document.getElementById('cardNetSettlementWho');
+      const flowBox = document.getElementById('balanceFlowBox');
+      const fromEl = document.getElementById('flowFromName');
+      const toEl = document.getElementById('flowToName');
+      const amtEl = document.getElementById('flowAmount');
 
-      if (netP > 0) {
-        stmtEl.textContent = `${ahmedName} له عند ${mostafaName}: ${formatEGP(netP, false)} جنيه`;
-        stmtEl.className = 'text-lg sm:text-xl font-black text-cyanElectric';
-        subEl.textContent = `يستحق ${ahmedName} استلام ${formatEGP(netP)} من ${mostafaName} لتصفية الفارق`;
-        cardNetWho.textContent = `لصالح ${ahmedName} على ${mostafaName}`;
-      } else if (netP < 0) {
-        stmtEl.textContent = `${mostafaName} له عند ${ahmedName}: ${formatEGP(Math.abs(netP), false)} جنيه`;
-        stmtEl.className = 'text-lg sm:text-xl font-black text-yellowHighlight';
-        subEl.textContent = `يستحق ${mostafaName} استلام ${formatEGP(Math.abs(netP))} من ${ahmedName} لتصفية الفارق`;
-        cardNetWho.textContent = `لصالح ${mostafaName} على ${ahmedName}`;
+      const paintPerson = (el, who) => {
+        el.textContent = who === 'ahmed' ? ahmedName : mostafaName;
+        el.className = `px-3 py-1.5 rounded-xl text-sm font-black tone ${who === 'ahmed' ? 'tone-ahmed text-ahmed' : 'tone-mostafa text-mostafa'}`;
+      };
+
+      if (netP !== 0) {
+        const debtor = netP > 0 ? 'mostafa' : 'ahmed';
+        const creditor = netP > 0 ? 'ahmed' : 'mostafa';
+        const debtorName = debtor === 'ahmed' ? ahmedName : mostafaName;
+        const creditorName = creditor === 'ahmed' ? ahmedName : mostafaName;
+        paintPerson(fromEl, debtor);
+        paintPerson(toEl, creditor);
+        amtEl.textContent = formatEGP(Math.abs(netP), false);
+        fromEl.parentElement.classList.remove('hidden');
+        stmtEl.textContent = `${debtorName} عليه ${formatEGP(Math.abs(netP), false)} جنيه لـ ${creditorName}`;
+        stmtEl.className = 'text-base sm:text-lg font-black text-coralDanger';
+        subEl.textContent = `لما ${debtorName} يدفع المبلغ ده، اضغط «سجّل تسوية» والحساب يرجع صفر.`;
+        flowBox.className = 'tone tone-rose p-4 text-center space-y-2';
       } else {
-        stmtEl.textContent = 'الحساب متعادل';
-        stmtEl.className = 'text-lg sm:text-xl font-black text-mintSuccess';
-        subEl.textContent = '';
-        cardNetWho.textContent = 'الحساب متعادل تماماً';
+        fromEl.parentElement.classList.add('hidden');
+        stmtEl.textContent = '✅ الحساب خالص — محدش عليه حاجة';
+        stmtEl.className = 'text-base sm:text-lg font-black text-mintSuccess';
+        subEl.textContent = fin.totalExpensesPiasters > 0 ? 'كل واحد دفع نصيبه بالظبط.' : 'سجّل أول مصروف وهنحسب مين عليه كام تلقائياً.';
+        flowBox.className = 'tone tone-green p-4 text-center space-y-2';
       }
 
-      document.getElementById('bannerAhmedPaidShared').textContent = formatEGP(fin.paidByAhmedSharedOnly);
-      document.getElementById('bannerMostafaPaidShared').textContent = formatEGP(fin.paidByMostafaSharedOnly);
-      document.getElementById('bannerAhmedShare').textContent = formatEGP(fin.ahmedTotalShareOfShared);
-      document.getElementById('bannerMostafaShare').textContent = formatEGP(fin.mostafaTotalShareOfShared);
+      setText('cardNetSettlementWho', netP > 0 ? `لصالح ${ahmedName}` : (netP < 0 ? `لصالح ${mostafaName}` : 'الحساب خالص'));
 
-      // 7 Summary Cards
-      document.getElementById('cardTotalExpenses').textContent = formatEGP(fin.totalExpensesPiasters, false);
-      document.getElementById('cardTotalDeposits').textContent = formatEGP(fin.totalDepositsPiasters, false);
-      document.getElementById('cardTotalWithdrawals').textContent = formatEGP(fin.totalWithdrawalsPiasters, false);
-      document.getElementById('cardTotalDue').textContent = formatEGP(fin.absDebtPiasters, false);
+      // Person cards: what each paid out of pocket vs. his share of the trip expenses
+      setText('bannerAhmedPaidShared', formatEGP(fin.paidByAhmedAllExpenses));
+      setText('bannerMostafaPaidShared', formatEGP(fin.paidByMostafaAllExpenses));
+      setText('bannerAhmedShare', formatEGP(fin.ahmedTotalShareOfShared));
+      setText('bannerMostafaShare', formatEGP(fin.mostafaTotalShareOfShared));
 
-      const ahmedWalletBal = fin.walletMap['ahmed_personal']?.currentBalancePiasters || 0;
-      const mostafaWalletBal = fin.walletMap['mostafa_personal']?.currentBalancePiasters || 0;
-      document.getElementById('cardAhmedBalance').textContent = formatEGP(ahmedWalletBal, false);
-      document.getElementById('cardMostafaBalance').textContent = formatEGP(mostafaWalletBal, false);
-      document.getElementById('cardNetSettlement').textContent = formatEGP(fin.absDebtPiasters, false);
-
-      // Recent 15 Transactions across the entire trip, sorted strictly newest to oldest
-      const recentContainer = document.getElementById('homeRecentTransactionsList');
+      // Totals strip
       const activeTripTxs = appState.transactions.filter((tx) => tx.status !== 'reversed');
-      const sortedTxs = sortTransactionsNewestFirst(activeTripTxs).slice(0, 15);
+      setText('homeTotalSpent', formatEGP(fin.totalExpensesPiasters));
+      setText('homeTodaySpent', formatEGP(todayFin.totalExpensesPiasters));
+      setText('homeTxCount', String(activeTripTxs.length));
+
+      // Optional details card
+      setText('cardTotalExpenses', formatEGP(fin.totalExpensesPiasters));
+      setText('cardTotalDeposits', formatEGP(fin.totalDepositsPiasters));
+      setText('cardTotalWithdrawals', formatEGP(fin.totalWithdrawalsPiasters));
+      setText('cardTotalDue', formatEGP(fin.absDebtPiasters));
+      setText('cardNetSettlement', formatEGP(fin.absDebtPiasters));
+      setText('cardAhmedBalance', formatEGP(fin.walletMap['ahmed_personal']?.currentBalancePiasters || 0));
+      setText('cardMostafaBalance', formatEGP(fin.walletMap['mostafa_personal']?.currentBalancePiasters || 0));
+
+      // Recent operations (newest first)
+      const recentContainer = document.getElementById('homeRecentTransactionsList');
+      const sortedTxs = sortTransactionsNewestFirst(activeTripTxs).slice(0, 8);
       if (sortedTxs.length === 0) {
-        recentContainer.innerHTML = `<div class="bg-bgPrimary/80 p-5 rounded-2xl border border-gold/25 text-center space-y-2"><p class="text-sm font-bold text-goldLight">الحساب صفري وجاهز للبدء (0 EGP)</p><button onclick="openExpenseModal()" class="btn-cyan px-5 py-2.5 rounded-xl text-xs font-black">+ سجل أول مصروف الآن</button></div>`;
+        recentContainer.innerHTML = `<div class="tone tone-neutral p-5 text-center space-y-2"><p class="text-sm font-bold text-textSecondary">لسه مفيش عمليات</p><button onclick="openExpenseModal()" class="btn-cyan px-5 py-2.5 rounded-xl text-xs font-black">+ سجّل أول مصروف</button></div>`;
       } else {
         recentContainer.innerHTML = sortedTxs.map((tx) => renderTransactionRowCompact(tx)).join('');
       }
+    }
 
-      // Featured Destinations on Home
-      const destPreview = document.getElementById('homeDestinationsPreview');
-      destPreview.innerHTML = appState.destinations.filter((d) => !d.hiddenAfterDone).slice(0, 6).map((d) => `
-        <div class="bg-bgPrimary/90 p-2.5 rounded-xl border border-borderCyan flex items-center gap-3">
-          <img src="${d.coverImage || CAIRO_IMAGES.nileCorniche}" alt="${d.name}" class="w-14 h-14 rounded-lg object-cover border border-borderCyan flex-shrink-0" />
-          <div class="flex-1 min-w-0">
-            <div class="flex items-center justify-between gap-1">
-              <h4 class="text-xs font-extrabold text-textPrimary truncate">${d.name}</h4>
-              ${renderDestinationStatusBadge(d.status)}
-            </div>
-            <p class="text-[11px] text-textMuted truncate mt-0.5">${d.address}</p>
-            <div class="flex items-center justify-between mt-1 text-[11px]">
-              <span class="font-num text-cyanElectric font-bold">${formatEGP(d.estimatedCostPiasters)}</span>
-              <a href="${d.googleMapsUrl}" target="_blank" rel="noopener noreferrer" class="text-cyanSoft hover:underline">📍 خرائط جوجل</a>
-            </div>
-          </div>
-        </div>
-      `).join('');
+    // One visual identity per operation type (color, icon, label)
+    function getTxVisual(tx) {
+      const map = {
+        expense: { label: 'مصروف', icon: '🧾', bar: '#A78BFA', chip: 'tone-violet text-violetX' },
+        transfer: { label: 'تحويل بيننا', icon: '💸', bar: '#38BDF8', chip: 'tone-ahmed text-ahmed' },
+        settlement: { label: 'تسوية', icon: '✅', bar: '#34D399', chip: 'tone-green text-mintSuccess' },
+        deposit: { label: 'إيداع في المحفظة', icon: '🏦', bar: '#FB923C', chip: 'tone-orange text-amberWarning' },
+        withdrawal: { label: 'سحب من المحفظة', icon: '🏧', bar: '#FB923C', chip: 'tone-orange text-amberWarning' },
+        adjustment: { label: 'استرداد / تصحيح', icon: '↩️', bar: '#F43F5E', chip: 'tone-rose text-coralDanger' }
+      };
+      return map[tx.txType] || { label: 'عملية', icon: '💳', bar: '#6F668A', chip: 'tone-neutral text-textMuted' };
     }
 
     function getTxTypeBadge(tx) {
-      const map = {
-        expense: { label: tx.isShared ? 'مصروف مشترك' : 'مصروف شخصي', cls: tx.isShared ? 'bg-cyanElectric/15 text-cyanSoft border-cyanElectric/30' : 'bg-amberWarning/15 text-amberWarning border-amberWarning/30' },
-        deposit: { label: 'إيداع محفظة', cls: 'bg-mintSuccess/15 text-mintSuccess border-mintSuccess/30' },
-        withdrawal: { label: 'سحب نقدي', cls: 'bg-coralDanger/15 text-coralDanger border-coralDanger/30' },
-        transfer: { label: 'تحويل شخصي', cls: 'bg-yellowHighlight/15 text-yellowHighlight border-yellowHighlight/30' },
-        settlement: { label: 'تسوية مالية', cls: 'bg-mintSuccess/20 text-mintSuccess border-mintSuccess/40' },
-        adjustment: { label: 'تعديل / استرداد', cls: 'bg-purple-500/20 text-purple-300 border-purple-400/40' }
-      };
-      const item = map[tx.txType] || { label: 'عملية', cls: 'bg-cardSurface text-textSecondary border-borderCyan' };
-      return `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full border ${item.cls}">${item.label}</span>`;
+      const v = getTxVisual(tx);
+      let label = v.label;
+      if (tx.txType === 'expense') {
+        const a = Number(tx.shares?.ahmed) || 0;
+        const m = Number(tx.shares?.mostafa) || 0;
+        label = (a > 0 && m > 0) ? 'مصروف مشترك' : `مصروف على ${getPayerArabicName(a > 0 ? 'ahmed' : 'mostafa')}`;
+      }
+      return `<span class="chip ${v.chip}">${label}</span>`;
+    }
+
+    // Plain-language effect of an operation on the balance, e.g. "مصطفى عليه +250"
+    function renderTxEffectChip(tx) {
+      if (tx.status === 'reversed') return '<span class="chip tone-neutral text-textDim">ملغاة</span>';
+      const eff = getTxNetEffect(tx);
+      if (tx.txType === 'deposit' || tx.txType === 'withdrawal') {
+        return '<span class="chip tone-orange text-amberWarning">حركة محفظة</span>';
+      }
+      if (eff === null) return '<span class="chip tone-neutral text-textMuted">من المحفظة المشتركة</span>';
+      if (eff === 0) return '<span class="chip tone-neutral text-textMuted">لا يغيّر الحساب</span>';
+      // eff > 0 => moves the balance toward "Mostafa owes Ahmed"
+      const who = eff > 0 ? 'mostafa' : 'ahmed';
+      const cls = who === 'ahmed' ? 'tone-ahmed text-ahmed' : 'tone-mostafa text-mostafa';
+      return `<span class="chip ${cls}">على ${getPayerArabicName(who)} ${formatEGP(Math.abs(eff), false)}</span>`;
     }
 
     function getPayerArabicName(payerCode) {
       if (payerCode === 'ahmed') return appState.trip.travelers.ahmed.name;
       if (payerCode === 'mostafa') return appState.trip.travelers.mostafa.name;
       if (payerCode === 'shared_wallet') return 'المحفظة المشتركة';
-      return payerCode;
+      return payerCode || '-';
+    }
+
+    function getTxWhoLine(tx) {
+      if (tx.txType === 'expense') return `دفع: <strong class="text-textSecondary">${esc(getPayerArabicName(tx.payer))}</strong>`;
+      if (tx.txType === 'transfer' || tx.txType === 'settlement') return `<strong class="text-textSecondary">${esc(getPayerArabicName(tx.fromSlug))}</strong> ← <strong class="text-textSecondary">${esc(getPayerArabicName(tx.toSlug))}</strong>`;
+      if (tx.txType === 'deposit') return `<strong class="text-textSecondary">${esc(getPayerArabicName(tx.payer))}</strong> حط في المحفظة`;
+      if (tx.txType === 'withdrawal') return `<strong class="text-textSecondary">${esc(getPayerArabicName(tx.payer))}</strong> سحب من المحفظة`;
+      return `<strong class="text-textSecondary">${esc(getPayerArabicName(tx.payer))}</strong>`;
     }
 
     function renderTransactionRowCompact(tx) {
-      const cat = appState.categories.find((c) => c.code === tx.category) || { icon: '💳', name: 'عام' };
+      const v = getTxVisual(tx);
+      const cat = tx.txType === 'expense' ? (appState.categories.find((c) => c.code === tx.category) || { icon: v.icon }) : { icon: v.icon };
       return `
-        <div class="bg-bgPrimary/90 p-3 rounded-xl border border-borderCyan flex items-center justify-between gap-2">
+        <div class="tx-row tone tone-neutral p-3 pr-4 flex items-center justify-between gap-2" style="--bar:${v.bar}">
           <div class="flex items-center gap-2.5 min-w-0">
-            <div class="w-9 h-9 rounded-xl bg-cardSurface border border-borderCyan flex items-center justify-center text-base flex-shrink-0">
-              ${cat.icon}
-            </div>
+            <div class="w-9 h-9 rounded-xl bg-white/5 flex items-center justify-center text-base flex-shrink-0">${cat.icon}</div>
             <div class="min-w-0">
-              <div class="flex items-center gap-1.5 flex-wrap">
-                <p class="text-xs font-extrabold text-textPrimary truncate">${tx.title}</p>
-                ${getTxTypeBadge(tx)}
-              </div>
-              <p class="text-[11px] text-textMuted mt-0.5">
-                الدافع: <strong class="text-textSecondary">${getPayerArabicName(tx.payer)}</strong> • <span class="font-num-rtl">${formatDateTimeRTL(tx.occurredAt)}</span>
-              </p>
+              <p class="text-xs font-extrabold text-textPrimary truncate">${esc(tx.title)}</p>
+              <p class="text-[11px] text-textMuted mt-0.5 truncate">${getTxWhoLine(tx)} • <span class="font-num-rtl">${formatDateTimeRTL(tx.occurredAt)}</span></p>
             </div>
           </div>
-          <div class="text-left flex-shrink-0">
-            <p class="font-num text-sm font-extrabold text-cyanElectric">${formatEGP(tx.amountPiasters)}</p>
-            ${tx.txType === 'expense' && tx.isShared ? `<p class="font-num text-[10px] text-textMuted">أحمد: ${formatEGP(tx.shares?.ahmed || 0, false)} | مصطفى: ${formatEGP(tx.shares?.mostafa || 0, false)}</p>` : ''}
+          <div class="text-left flex-shrink-0 flex flex-col items-end gap-1">
+            <p class="font-num text-sm font-black text-cream">${formatEGP(tx.amountPiasters)}</p>
+            ${renderTxEffectChip(tx)}
           </div>
         </div>
       `;
@@ -2793,6 +2885,24 @@
       if (modalCatEl) modalCatEl.innerHTML = optsSelect;
     }
 
+    function isTxInSelectedPeriod(tx) {
+      const dt = tx.occurredAt || '';
+      if (accountingPeriodMode === 'daily') return dt.slice(0, 10) === selectedDayFilter;
+      if (accountingPeriodMode === 'monthly') return dt.slice(0, 7) === selectedMonthFilter;
+      return true;
+    }
+
+    const SPLIT_LABELS = {
+      '50_50': 'بالنص',
+      'ahmed_all': 'على أحمد كله',
+      'mostafa_all': 'على مصطفى كله',
+      'custom_pct': 'بنسبة مئوية',
+      'custom_fixed': 'مبالغ محددة',
+      'selected_only': 'مشاركون محددون',
+      'unequal': 'غير متساوي',
+      'none': '-'
+    };
+
     function renderExpensesTab() {
       const q = (document.getElementById('txSearchInput')?.value || '').trim().toLowerCase();
       const typeF = document.getElementById('txTypeFilter')?.value || 'all';
@@ -2800,8 +2910,16 @@
       const catF = document.getElementById('txCategoryFilter')?.value || 'all';
       const splitF = document.getElementById('txSplitFilter')?.value || 'all';
 
+      const activeFilters = [q, typeF !== 'all', payerF !== 'all', catF !== 'all', splitF !== 'all'].filter(Boolean).length;
+      const badge = document.getElementById('activeFiltersBadge');
+      if (badge) {
+        badge.textContent = activeFilters ? `${activeFilters} فلتر شغال` : 'بدون فلتر';
+        badge.className = `chip ${activeFilters ? 'tone-violet text-violetX' : 'tone-neutral text-textMuted'}`;
+      }
+
       const filtered = sortTransactionsNewestFirst(
         appState.transactions.filter((tx) => {
+          if (!isTxInSelectedPeriod(tx)) return false;
           if (typeF !== 'all' && tx.txType !== typeF) return false;
           if (payerF !== 'all' && tx.payer !== payerF) return false;
           if (catF !== 'all' && tx.category !== catF) return false;
@@ -2817,74 +2935,55 @@
       const container = document.getElementById('expensesFullList');
       if (filtered.length === 0) {
         container.innerHTML = `
-          <div class="cyber-card p-8 text-center space-y-2">
-            <p class="text-sm font-bold text-textSecondary">لا توجد معاملات مطابقة لمعايير البحث الحالية</p>
-            <button onclick="openExpenseModal()" class="btn-cyan px-4 py-2 rounded-xl text-xs font-extrabold">+ إضافة مصروف جديد</button>
+          <div class="tone tone-neutral p-8 text-center space-y-2">
+            <p class="text-sm font-bold text-textSecondary">مفيش عمليات في الفترة أو الفلتر ده</p>
+            <p class="hint">جرّب «كل الرحلة» فوق، أو امسح البحث.</p>
+            <button onclick="openExpenseModal()" class="btn-cyan px-4 py-2 rounded-xl text-xs font-extrabold">+ مصروف جديد</button>
           </div>
         `;
         return;
       }
 
-      const splitLabels = {
-        '50_50': '50/50 بالتساوي',
-        'ahmed_all': 'أحمد يتحمل الكل (100%)',
-        'mostafa_all': 'مصطفى يتحمل الكل (100%)',
-        'custom_pct': 'نسب مئوية مخصصة',
-        'custom_fixed': 'مبالغ ثابتة مخصصة',
-        'selected_only': 'مشاركون محددون فقط',
-        'unequal': 'تقسيم غير متساوٍ',
-        'none': 'عملية مباشرة'
-      };
+      const ahmedName = appState.trip.travelers.ahmed.name;
+      const mostafaName = appState.trip.travelers.mostafa.name;
 
       container.innerHTML = filtered.map((tx) => {
-        const cat = appState.categories.find((c) => c.code === tx.category) || { icon: '💳', name: 'عملية مالية' };
+        const v = getTxVisual(tx);
+        const cat = tx.txType === 'expense' ? (appState.categories.find((c) => c.code === tx.category) || { icon: v.icon, name: 'عام' }) : { icon: v.icon, name: '' };
         const isRev = tx.status === 'reversed';
+        const splitLabel = (SPLIT_LABELS[tx.splitMethod] || tx.splitMethod || '').replace('أحمد', ahmedName).replace('مصطفى', mostafaName);
         return `
-          <div class="cyber-card p-4 ${isRev ? 'opacity-50 border-coralDanger/40' : ''} flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-            <div class="flex items-start gap-3">
-              <div class="w-11 h-11 rounded-xl bg-bgPrimary border border-borderCyan flex items-center justify-center text-lg flex-shrink-0">
-                ${cat.icon}
+          <div class="tx-row cyber-card p-3.5 pr-4 space-y-2.5 ${isRev ? 'opacity-50' : ''}" style="--bar:${isRev ? '#6F668A' : v.bar}">
+            <div class="flex items-start justify-between gap-2">
+              <div class="flex items-start gap-2.5 min-w-0">
+                <div class="w-10 h-10 rounded-xl bg-white/5 flex items-center justify-center text-lg flex-shrink-0">${cat.icon}</div>
+                <div class="min-w-0 space-y-1">
+                  <h4 class="text-sm font-extrabold text-textPrimary ${isRev ? 'line-through' : ''}">${esc(tx.title)}</h4>
+                  <div class="flex flex-wrap items-center gap-1">
+                    ${getTxTypeBadge(tx)}
+                    ${tx.status === 'adjusted' ? '<span class="chip tone-neutral text-textSecondary">اتعدّل</span>' : ''}
+                    ${renderTxEffectChip(tx)}
+                  </div>
+                </div>
               </div>
-              <div class="space-y-1">
-                <div class="flex flex-wrap items-center gap-2">
-                  <h4 class="text-sm font-extrabold text-textPrimary ${isRev ? 'line-through' : ''}">${tx.title}</h4>
-                  ${getTxTypeBadge(tx)}
-                  ${tx.status === 'adjusted' ? '<span class="text-[10px] px-2 py-0.5 rounded bg-yellowHighlight/20 text-yellowHighlight font-bold">معدّل</span>' : ''}
-                  ${isRev ? '<span class="text-[10px] px-2 py-0.5 rounded bg-coralDanger/20 text-coralDanger font-bold">ملغى (عكس قيد)</span>' : ''}
-                </div>
-                <div class="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-textSecondary">
-                  <span>الدافع: <strong class="text-cyanSoft">${getPayerArabicName(tx.payer)}</strong></span>
-                  <span>التصنيف: <strong>${cat.name}</strong></span>
-                  <span>طريقة الدفع: <strong>${tx.paymentMethod || 'نقدي'}</strong></span>
-                  <span>التقسيم: <strong class="text-warmTips">${splitLabels[tx.splitMethod] || tx.splitMethod}</strong></span>
-                </div>
-                <div class="flex flex-wrap items-center gap-3 text-[11px] text-textMuted">
-                  <span class="font-num-rtl">🕒 ${formatDateTimeRTL(tx.occurredAt)}</span>
-                  ${tx.location ? `<span>📍 ${tx.location}</span>` : ''}
-                  ${tx.notes ? `<span>📝 ${tx.notes}</span>` : ''}
-                </div>
-                ${tx.receiptDataUrl ? `<div class="pt-1"><img src="${tx.receiptDataUrl}" alt="إيصال" class="h-14 rounded-lg border border-cyanElectric/40 object-cover" /></div>` : ''}
-              </div>
+              <p class="font-num text-base font-black text-cream flex-shrink-0">${formatEGP(tx.amountPiasters)}</p>
             </div>
 
-            <div class="flex sm:flex-col items-center sm:items-end justify-between gap-2 border-t sm:border-t-0 border-borderCyan pt-2 sm:pt-0">
-              <div class="text-left">
-                <p class="font-num text-lg font-black text-cyanElectric">${formatEGP(tx.amountPiasters)}</p>
-                ${tx.txType === 'expense' ? `
-                  <p class="font-num text-[11px] text-textSecondary">
-                    أحمد: ${formatEGP(tx.shares?.ahmed || 0, false)} | مصطفى: ${formatEGP(tx.shares?.mostafa || 0, false)}
-                  </p>
-                ` : ''}
-              </div>
-              <div class="flex items-center gap-1.5">
-                ${tx.txType === 'expense' && !isRev ? `
-                  <button onclick="openExpenseModal('${tx.id}')" class="btn-surface px-2.5 py-1 rounded-lg text-[11px] font-bold text-cyanSoft">تعديل</button>
-                ` : ''}
-                ${!isRev ? `
-                  <button onclick="reverseTransactionWithAudit('${tx.id}')" class="btn-surface px-2.5 py-1 rounded-lg text-[11px] font-bold text-coralDanger">عكس / إلغاء القيد</button>
-                ` : ''}
-              </div>
+            <div class="flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] text-textMuted">
+              <span>${getTxWhoLine(tx)}</span>
+              ${tx.txType === 'expense' ? `<span>التقسيم: <strong class="text-textSecondary">${esc(splitLabel)}</strong> (<span class="text-ahmed">${esc(ahmedName)} ${formatEGP(tx.shares?.ahmed || 0, false)}</span> • <span class="text-mostafa">${esc(mostafaName)} ${formatEGP(tx.shares?.mostafa || 0, false)}</span>)</span>` : ''}
+              ${tx.txType === 'expense' && cat.name ? `<span>${esc(cat.name)}</span>` : ''}
+              <span class="font-num-rtl">🕒 ${formatDateTimeRTL(tx.occurredAt)}</span>
+              ${tx.location ? `<span>📍 ${esc(tx.location)}</span>` : ''}
             </div>
+            ${tx.notes ? `<p class="text-[11px] text-textSecondary">📝 ${esc(tx.notes)}</p>` : ''}
+            ${tx.receiptDataUrl ? `<img src="${tx.receiptDataUrl}" alt="إيصال" class="h-14 rounded-lg border border-borderCyan object-cover" />` : ''}
+
+            ${!isRev ? `
+              <div class="flex items-center justify-end gap-1.5 pt-1 border-t border-white/5">
+                ${tx.txType === 'expense' ? `<button onclick="openExpenseModal('${tx.id}')" class="tone tone-violet px-3 py-1 rounded-lg text-[11px] font-bold text-violetX">✏️ تعديل</button>` : ''}
+                <button onclick="reverseTransactionWithAudit('${tx.id}')" class="tone tone-rose px-3 py-1 rounded-lg text-[11px] font-bold text-coralDanger">🗑 إلغاء العملية</button>
+              </div>` : '<p class="text-[11px] text-textDim text-left">العملية دي اتلغت ومش داخلة في الحساب</p>'}
           </div>
         `;
       }).join('');
@@ -3008,7 +3107,13 @@
         document.getElementById('expPaymentMethod').value = tx.paymentMethod || cfg.defaultPaymentMethod || 'نقدي (كاش)';
         document.getElementById('expDateTime').value = tx.occurredAt || getDefaultExpenseDateTimeString();
         document.getElementById('expLocation').value = tx.location || '';
-        document.getElementById('expSplitMethod').value = tx.splitMethod || '50_50';
+        // Older split types are shown with their closest simple equivalent.
+        let editMethod = tx.splitMethod || '50_50';
+        const sA = Number(tx.shares?.ahmed) || 0;
+        const sM = Number(tx.shares?.mostafa) || 0;
+        if (editMethod === 'unequal') editMethod = 'custom_fixed';
+        if (editMethod === 'selected_only') editMethod = (sA > 0 && sM > 0) ? '50_50' : (sA > 0 ? 'ahmed_all' : 'mostafa_all');
+        document.getElementById('expSplitMethod').value = editMethod;
         document.getElementById('expNotes').value = tx.notes || '';
         if (tx.receiptDataUrl) {
           currentReceiptDataUrl = tx.receiptDataUrl;
@@ -3016,9 +3121,13 @@
           document.getElementById('expReceiptPreviewWrap').classList.remove('hidden');
         }
         onSplitMethodChange();
-        if (tx.splitMethod === 'custom_fixed' || tx.splitMethod === 'unequal') {
-          document.getElementById('customAhmedVal').value = fromPiasters(tx.shares?.ahmed || 0);
-          document.getElementById('customMostafaVal').value = fromPiasters(tx.shares?.mostafa || 0);
+        if (editMethod === 'custom_fixed') {
+          document.getElementById('customAhmedVal').value = fromPiasters(sA);
+          document.getElementById('customMostafaVal').value = fromPiasters(sM);
+        } else if (editMethod === 'custom_pct' && tx.amountPiasters > 0) {
+          const pctA = Number(((sA / tx.amountPiasters) * 100).toFixed(2));
+          document.getElementById('customAhmedVal').value = pctA;
+          document.getElementById('customMostafaVal').value = Number((100 - pctA).toFixed(2));
         }
       } else {
         modalTitle.textContent = 'إضافة مصروف';
@@ -3115,7 +3224,7 @@
           aP = totalP - mP;
           document.getElementById('customAhmedVal').value = fromPiasters(aP);
         }
-        ahmedP = aP;
+        ahmedP = Math.min(totalP, Math.max(0, aP));
         mostafaP = totalP - ahmedP;
         isShared = (ahmedP > 0 && mostafaP > 0);
       } else if (method === 'selected_only') {
@@ -3152,24 +3261,22 @@
 
       const effectEl = document.getElementById('previewDebtEffect');
       if (totalP <= 0) {
-        effectEl.textContent = 'أدخل المبلغ لمعاينة الأثر المالي';
+        effectEl.textContent = 'اكتب المبلغ عشان تشوف مين هيبقى عليه كام';
         return;
       }
 
+      const aN = getPayerArabicName('ahmed');
+      const mN = getPayerArabicName('mostafa');
       if (payer === 'ahmed') {
-        if (mostafaP > 0) {
-          effectEl.textContent = `أحمد يكتسب رصيداً دائناً عند مصطفى بقيمة ${formatEGP(mostafaP)}`;
-        } else {
-          effectEl.textContent = 'مصروف شخصي لأحمد (لا يؤثر على مديونية مصطفى)';
-        }
+        effectEl.textContent = mostafaP > 0
+          ? `👈 النتيجة: ${mN} هيبقى عليه ${formatEGP(mostafaP, false)} جنيه لـ ${aN}`
+          : `👈 النتيجة: مصروف يخص ${aN} لوحده ودفعه بنفسه — الحساب مش هيتغير`;
       } else if (payer === 'mostafa') {
-        if (ahmedP > 0) {
-          effectEl.textContent = `مصطفى يكتسب رصيداً دائناً عند أحمد بقيمة ${formatEGP(ahmedP)}`;
-        } else {
-          effectEl.textContent = 'مصروف شخصي لمصطفى (لا يؤثر على مديونية أحمد)';
-        }
+        effectEl.textContent = ahmedP > 0
+          ? `👈 النتيجة: ${aN} هيبقى عليه ${formatEGP(ahmedP, false)} جنيه لـ ${mN}`
+          : `👈 النتيجة: مصروف يخص ${mN} لوحده ودفعه بنفسه — الحساب مش هيتغير`;
       } else {
-        effectEl.textContent = `يُخصم من المحفظة المشتركة (حصة أحمد ${formatEGP(ahmedP)} | حصة مصطفى ${formatEGP(mostafaP)})`;
+        effectEl.textContent = `👈 النتيجة: يتخصم من المحفظة المشتركة، وكل واحد يتحاسب على نصيبه`;
       }
     }
 
@@ -3198,6 +3305,15 @@
       const rawTitle = document.getElementById('expTitle').value.trim();
       const title = rawTitle || (catObj ? `مصروف سريع – ${catObj.name}` : 'مصروف سريع');
       const { totalP, ahmedP, mostafaP, isShared, method } = calculateSharesFromModal();
+      if (totalP <= 0) {
+        showToast('اكتب مبلغ المصروف الأول', 'error');
+        document.getElementById('expAmount').focus();
+        return;
+      }
+      if (ahmedP + mostafaP !== totalP) {
+        showToast('مجموع نصيب الاتنين لازم يساوي المبلغ', 'error');
+        return;
+      }
       const paymentMethod = document.getElementById('expPaymentMethod').value || 'نقدي (كاش)';
       const cfg = getExpenseFormSettings();
       const rawDateTime = document.getElementById('expDateTime').value;
@@ -3281,13 +3397,18 @@
       closeModal('expenseModal');
       queueOrBroadcastCloudUpdate(title);
       renderAllViews();
-      showToast('تم حفظ المصروف وتحديث الأرصدة الفورية بنجاح', 'success');
+      showToast('تم حفظ المصروف ✅', 'success');
     }
 
     function reverseTransactionWithAudit(txId) {
       const tx = appState.transactions.find((t) => t.id === txId);
       if (!tx || tx.status === 'reversed') return;
+      if (!confirm(`إلغاء العملية "${tx.title}" (${formatEGP(tx.amountPiasters)})؟\nهتفضل ظاهرة في السجل لكن مش هتدخل في الحساب.`)) return;
       tx.status = 'reversed';
+      if (tx.txType === 'settlement') {
+        const rc = appState.settlements.find((st) => st.txId === tx.id || (tx.title || '').includes(st.receiptNumber));
+        if (rc) rc.reversed = true;
+      }
       const actorName = getPayerArabicName(appState.activeTraveler);
       recordAuditAndNotification({
         actor: actorName,
@@ -3301,7 +3422,7 @@
       });
       queueOrBroadcastCloudUpdate(`عكس قيد: ${tx.title}`);
       renderAllViews();
-      showToast('تم عكس قيد المعاملة وإعادة حساب جميع الأرصدة', 'info');
+      showToast('اتلغت العملية واتحسب الحساب من جديد', 'info');
     }
 
     // =========================================================================
@@ -3403,7 +3524,7 @@
       appState.transactions.unshift({
         id,
         clientTxId: generateId('ctx'),
-        title: `تعديل مالي / استرداد: ${reason}`,
+        title: `${kind.startsWith('refund') ? 'استرداد' : 'تصحيح حساب'} (${getPayerArabicName(payer)}): ${reason}`,
         txType: 'adjustment',
         adjustmentKind: kind,
         amountPiasters: amtP,
@@ -3466,27 +3587,28 @@
       const netP = overallFin.ahmedNetCreditAgainstMostafaPiasters;
 
       if (netP > 0) {
-        recText.textContent = `“${mostafaName} عليه لـ ${ahmedName} ${formatEGP(netP, false)} جنيه.”`;
-        recText.className = 'text-lg sm:text-xl font-black text-yellowHighlight';
+        recText.textContent = `${mostafaName} عليه ${formatEGP(netP, false)} جنيه لـ ${ahmedName}`;
+        recText.className = 'text-lg sm:text-xl font-black text-mostafa';
       } else if (netP < 0) {
-        recText.textContent = `“${ahmedName} عليه لـ ${mostafaName} ${formatEGP(Math.abs(netP), false)} جنيه.”`;
-        recText.className = 'text-lg sm:text-xl font-black text-cyanElectric';
+        recText.textContent = `${ahmedName} عليه ${formatEGP(Math.abs(netP), false)} جنيه لـ ${mostafaName}`;
+        recText.className = 'text-lg sm:text-xl font-black text-ahmed';
       } else {
-        recText.textContent = '“الحساب متعادل تماماً بين أحمد ومصطفى (0.00 جنيه).”';
+        recText.textContent = '✅ الحساب خالص — محدش عليه حاجة';
         recText.className = 'text-lg sm:text-xl font-black text-mintSuccess';
       }
 
       // Render Settlement Receipts
       const listEl = document.getElementById('settlementReceiptsList');
       if (appState.settlements.length === 0) {
-        listEl.innerHTML = `<p class="text-xs text-textMuted">لا توجد إيصالات تسوية سابقة حتى الآن. اضغط "تأكيد التسوية" لإصدار أول إيصال رسمي.</p>`;
+        listEl.innerHTML = `<p class="hint">لسه مفيش تسويات. لما حد يدفع للتاني اضغط «تأكيد التسوية».</p>`;
       } else {
         listEl.innerHTML = appState.settlements.map((s) => `
-          <div class="bg-bgPrimary p-3.5 rounded-xl border border-mintSuccess/40 flex flex-wrap items-center justify-between gap-2 text-xs">
+          <div class="tone ${s.reversed ? 'tone-neutral opacity-50' : 'tone-green'} p-3.5 flex flex-wrap items-center justify-between gap-2 text-xs">
             <div class="space-y-0.5">
               <div class="flex items-center gap-2">
                 <span class="font-num font-bold text-mintSuccess">${s.receiptNumber}</span>
-                <span class="px-2 py-0.5 rounded bg-mintSuccess/15 text-mintSuccess font-bold">${s.scopeLabel}</span>
+                <span class="chip tone-green text-mintSuccess">${s.scopeLabel}</span>
+                ${s.reversed ? '<span class="chip tone-rose text-coralDanger">ملغاة</span>' : ''}
               </div>
               <p class="font-bold text-textPrimary">${getPayerArabicName(s.fromSlug)} سدّد إلى ${getPayerArabicName(s.toSlug)} مبلغ ${formatEGP(s.amountPiasters)}</p>
               <p class="text-textMuted">${s.notes || 'تسوية مالية رسمية'} • <span class="font-num-rtl">${formatDateTimeRTL(s.date)}</span></p>
@@ -3511,20 +3633,20 @@
       const toSel = document.getElementById('modalSettleTo');
 
       if (netP > 0) {
-        summaryEl.textContent = `${mostafaName} عليه لـ ${ahmedName} ${formatEGP(netP)}`;
+        summaryEl.textContent = `${mostafaName} عليه ${formatEGP(netP, false)} جنيه لـ ${ahmedName}`;
         amtInput.value = fromPiasters(netP);
         fromSel.value = 'mostafa';
         toSel.value = 'ahmed';
       } else if (netP < 0) {
-        summaryEl.textContent = `${ahmedName} عليه لـ ${mostafaName} ${formatEGP(Math.abs(netP))}`;
+        summaryEl.textContent = `${ahmedName} عليه ${formatEGP(Math.abs(netP), false)} جنيه لـ ${mostafaName}`;
         amtInput.value = fromPiasters(Math.abs(netP));
         fromSel.value = 'ahmed';
         toSel.value = 'mostafa';
       } else {
-        summaryEl.textContent = 'الحساب متعادل حالياً (0.00 EGP)';
-        amtInput.value = '0';
+        summaryEl.textContent = '✅ الحساب خالص حالياً — مفيش حاجة تتسوى';
+        amtInput.value = '';
       }
-      document.getElementById('modalSettleNotes').value = 'تصفية الحساب اليومي مع حفظ السجل التاريخي';
+      document.getElementById('modalSettleNotes').value = '';
       openModal('settlementModal');
     }
 
@@ -3536,8 +3658,15 @@
       const notes = document.getElementById('modalSettleNotes').value.trim();
 
       if (amtP <= 0 || fromSlug === toSlug) {
-        showToast('يرجى تحديد مبلغ تسوية أكبر من صفر وطرفين مختلفين', 'error');
+        showToast('اكتب المبلغ واختار شخصين مختلفين', 'error');
         return;
+      }
+      const owedNow = computeTripFinancials().ahmedNetCreditAgainstMostafaPiasters;
+      const expectedFrom = owedNow > 0 ? 'mostafa' : 'ahmed';
+      if (owedNow === 0 || fromSlug !== expectedFrom) {
+        if (!confirm('الدفعة دي في عكس اتجاه الحساب الحالي (هتخلّي اللي دفع هو اللي له فلوس). متأكد؟')) return;
+      } else if (amtP > Math.abs(owedNow)) {
+        if (!confirm(`المبلغ أكبر من المستحق (${formatEGP(Math.abs(owedNow))}). الفرق هيتحسب للطرف التاني. متأكد؟`)) return;
       }
 
       const receiptNum = `RCPT-${Date.now().toString().slice(-6)}`;
@@ -3574,6 +3703,7 @@
       appState.settlements.unshift({
         id: generateId('stl'),
         receiptNumber: receiptNum,
+        txId,
         scope,
         scopeLabel: scopeLabels[scope] || 'تسوية يومية',
         date: getLocalNowDisplay(),
@@ -3597,7 +3727,7 @@
       closeModal('settlementModal');
       queueOrBroadcastCloudUpdate(`تسوية ${receiptNum}`);
       renderAllViews();
-      showToast(`تم تأكيد التسوية وإصدار الإيصال رقم ${receiptNum}`, 'success');
+      showToast(`تم تسجيل التسوية ✅ (${receiptNum})`, 'success');
     }
 
     // =========================================================================
@@ -4136,49 +4266,115 @@
     function renderWalletsSubtab() {
       const fin = computeTripFinancials();
       const container = document.getElementById('walletsGridContainer');
-      const walletList = Object.values(fin.walletMap);
+      const ahmedName = appState.trip.travelers.ahmed.name;
+      const mostafaName = appState.trip.travelers.mostafa.name;
+      const shared = fin.walletMap['shared_wallet'] || { currentBalancePiasters: 0, depositsPiasters: 0, withdrawalsPiasters: 0, history: [] };
+      const ah = fin.walletMap['ahmed_personal'] || { depositsPiasters: 0, withdrawalsPiasters: 0, currentBalancePiasters: 0, history: [] };
+      const mo = fin.walletMap['mostafa_personal'] || { depositsPiasters: 0, withdrawalsPiasters: 0, currentBalancePiasters: 0, history: [] };
 
-      container.innerHTML = walletList.map((w) => `
-        <div class="bg-bgPrimary p-4 rounded-2xl border border-borderCyan space-y-3">
-          <div class="flex items-center justify-between border-b border-borderCyan pb-2.5">
+      const historyList = (w) => (w.history.slice(0, 5).map((h) => `
+          <div class="flex items-center justify-between text-[11px] bg-white/5 px-2.5 py-1.5 rounded-lg">
+            <span class="truncate text-textSecondary">${esc(h.title)}</span>
+            <span class="font-num font-bold text-cream flex-shrink-0 mr-2">${formatEGP(h.amountPiasters)}</span>
+          </div>`).join('') || '<p class="hint">مفيش حركات لسه</p>');
+
+      const personCard = (w, name, tone, textCls) => `
+        <div class="tone ${tone} p-4 space-y-3">
+          <div class="flex items-center justify-between">
+            <h4 class="text-base font-black ${textCls}">فلوس ${esc(name)}</h4>
+            <span class="hint">حركة جيبه في الرحلة</span>
+          </div>
+          <div class="grid grid-cols-3 gap-2 text-center">
+            <div class="tone tone-neutral p-2"><p class="hint">دخل له</p><p class="font-num text-sm font-black text-mintSuccess">+${formatEGP(w.depositsPiasters, false)}</p></div>
+            <div class="tone tone-neutral p-2"><p class="hint">خرج منه</p><p class="font-num text-sm font-black text-coralDanger">-${formatEGP(w.withdrawalsPiasters, false)}</p></div>
+            <div class="tone tone-neutral p-2"><p class="hint">الصافي</p><p class="font-num text-sm font-black text-cream">${formatEGP(w.currentBalancePiasters, false)}</p></div>
+          </div>
+          <div class="space-y-1 max-h-40 overflow-y-auto">${historyList(w)}</div>
+        </div>`;
+
+      container.innerHTML = `
+        <div class="tone tone-orange p-4 space-y-3 md:col-span-2">
+          <div class="flex items-center justify-between gap-2">
             <div>
-              <h4 class="text-base font-black text-textPrimary">${w.name}</h4>
-              <span class="text-[11px] text-textMuted">الكود: <span class="font-num">${w.code}</span></span>
+              <h4 class="text-base font-black text-amberWarning">🏦 المحفظة المشتركة</h4>
+              <p class="hint">الرصيد المتبقي فيها دلوقتي</p>
             </div>
-            <div class="text-left">
-              <p class="text-[11px] text-textMuted">الرصيد الحالي</p>
-              <p class="font-num text-xl font-black text-cyanElectric">${formatEGP(w.currentBalancePiasters)}</p>
-            </div>
+            <p class="font-num text-2xl font-black text-cream">${formatEGP(shared.currentBalancePiasters)}</p>
           </div>
-
-          <div class="grid grid-cols-3 gap-2 text-center text-xs">
-            <div class="bg-cardSurface p-2 rounded-xl border border-borderCyan">
-              <p class="text-[10px] text-textMuted">الرصيد الافتتاحي</p>
-              <p class="font-num font-bold text-textSecondary mt-0.5">${formatEGP(w.initialBalancePiasters, false)}</p>
-            </div>
-            <div class="bg-cardSurface p-2 rounded-xl border border-borderCyan">
-              <p class="text-[10px] text-textMuted">إجمالي الوارد / الإيداعات</p>
-              <p class="font-num font-bold text-mintSuccess mt-0.5">+${formatEGP(w.depositsPiasters, false)}</p>
-            </div>
-            <div class="bg-cardSurface p-2 rounded-xl border border-borderCyan">
-              <p class="text-[10px] text-textMuted">إجمالي الصادر / المصروف</p>
-              <p class="font-num font-bold text-coralDanger mt-0.5">-${formatEGP(w.withdrawalsPiasters, false)}</p>
-            </div>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-center">
+            <div class="tone tone-neutral p-2"><p class="hint">اتحط فيها</p><p class="font-num text-sm font-black text-mintSuccess">+${formatEGP(shared.depositsPiasters, false)}</p></div>
+            <div class="tone tone-neutral p-2"><p class="hint">اتصرف / اتسحب</p><p class="font-num text-sm font-black text-coralDanger">-${formatEGP(shared.withdrawalsPiasters, false)}</p></div>
+            <div class="tone tone-ahmed p-2"><p class="hint">منها لـ ${esc(ahmedName)}</p><p class="font-num text-sm font-black text-ahmed">${formatEGP(fin.walletEquityAhmed, false)}</p></div>
+            <div class="tone tone-mostafa p-2"><p class="hint">منها لـ ${esc(mostafaName)}</p><p class="font-num text-sm font-black text-mostafa">${formatEGP(fin.walletEquityMostafa, false)}</p></div>
           </div>
-
-          <div class="space-y-1.5 pt-1">
-            <p class="text-[11px] font-bold text-textSecondary">أحدث حركات المحفظة (${w.history.length}):</p>
-            <div class="max-h-36 overflow-y-auto space-y-1 pr-1">
-              ${w.history.slice(0, 5).map((h) => `
-                <div class="flex items-center justify-between text-[11px] bg-cardSurface/70 px-2.5 py-1.5 rounded-lg">
-                  <span class="truncate text-textSecondary">${h.title}</span>
-                  <span class="font-num font-bold text-cyanSoft flex-shrink-0 mr-2">${formatEGP(h.amountPiasters)}</span>
-                </div>
-              `).join('') || '<p class="text-[11px] text-textDim">لا توجد حركات مسجلة بعد</p>'}
-            </div>
-          </div>
+          ${shared.currentBalancePiasters < 0 ? '<p class="hint text-coralDanger font-bold">⚠️ اتصرف من المحفظة أكتر من اللي اتحط فيها — سجّل إيداع.</p>' : ''}
+          <div class="space-y-1 max-h-40 overflow-y-auto">${historyList(shared)}</div>
         </div>
-      `).join('');
+        ${personCard(ah, ahmedName, 'tone-ahmed', 'text-ahmed')}
+        ${personCard(mo, mostafaName, 'tone-mostafa', 'text-mostafa')}
+      `;
+    }
+
+    function openWalletMoveModal() {
+      const fin = computeTripFinancials();
+      const balEl = document.getElementById('walletMoveCurrentBalance');
+      if (balEl) balEl.textContent = formatEGP(fin.walletMap['shared_wallet']?.currentBalancePiasters || 0);
+      const whoSel = document.getElementById('wmWho');
+      if (whoSel) {
+        whoSel.options[0].textContent = getPayerArabicName('ahmed');
+        whoSel.options[1].textContent = getPayerArabicName('mostafa');
+      }
+      document.getElementById('wmAmount').value = '';
+      document.getElementById('wmNotes').value = '';
+      openModal('walletMoveModal');
+    }
+
+    function saveWalletMove() {
+      const kind = document.getElementById('wmKind').value === 'withdrawal' ? 'withdrawal' : 'deposit';
+      const who = document.getElementById('wmWho').value === 'mostafa' ? 'mostafa' : 'ahmed';
+      const amtP = toPiasters(document.getElementById('wmAmount').value || 0);
+      const notes = document.getElementById('wmNotes').value.trim();
+      if (amtP <= 0) {
+        showToast('اكتب المبلغ', 'error');
+        return;
+      }
+      const whoName = getPayerArabicName(who);
+      const title = kind === 'deposit' ? `${whoName} حط فلوس في المحفظة المشتركة` : `${whoName} سحب من المحفظة المشتركة`;
+      const id = generateId(kind === 'deposit' ? 'dep' : 'wd');
+      appState.transactions.unshift({
+        id,
+        clientTxId: generateId('ctx'),
+        title,
+        txType: kind,
+        amountPiasters: amtP,
+        payer: who,
+        walletCode: 'shared_wallet',
+        category: 'other',
+        paymentMethod: 'المحفظة المشتركة',
+        splitMethod: 'none',
+        shares: { ahmed: 0, mostafa: 0 },
+        occurredAt: getLocalNowDateTimeISO(),
+        location: '',
+        notes,
+        status: 'confirmed',
+        isShared: false,
+        createdAt: Date.now(),
+        createdBy: appState.activeTraveler
+      });
+      recordAuditAndNotification({
+        actor: whoName,
+        actionType: kind === 'deposit' ? 'wallet_deposit' : 'wallet_withdrawal',
+        summary: `${title} بقيمة ${formatEGP(amtP)}.`,
+        relatedId: id,
+        prevValue: '-',
+        newValue: formatEGP(amtP),
+        notifTitle: kind === 'deposit' ? 'إيداع في المحفظة المشتركة' : 'سحب من المحفظة المشتركة',
+        notifType: 'transfer'
+      });
+      closeModal('walletMoveModal');
+      queueOrBroadcastCloudUpdate(title);
+      renderAllViews();
+      showToast('اتسجلت حركة المحفظة ✅', 'success');
     }
 
     function openCustomWalletModal() {
@@ -4317,7 +4513,7 @@
             labels: catKeys.map((k) => appState.categories.find((c) => c.code === k)?.name || k),
             datasets: [{
               data: catKeys.map((k) => byCat[k] / 100),
-              backgroundColor: ['#933AC1', '#FD5596', '#FF8F4D', '#B668E0', '#FF78B0', '#FFB07A', '#6D2899']
+              backgroundColor: ['#A78BFA', '#38BDF8', '#FACC15', '#34D399', '#FB923C', '#F43F5E', '#F472B6', '#2DD4BF', '#94A3B8', '#C084FC']
             }]
           },
           options: {
@@ -4335,26 +4531,26 @@
         comparisonChartInst = new Chart(ctxComp, {
           type: 'bar',
           data: {
-            labels: ['إجمالي المدفوع (مشترك)', 'الحصة الفعلية (مشترك)', 'الإنفاق الشخصي'],
+            labels: ['دفع من جيبه', 'نصيبه من المصاريف', 'مصاريف تخصه لوحده'],
             datasets: [
               {
                 label: appState.trip.travelers.ahmed.name,
                 data: [
-                  fin.paidByAhmedSharedOnly / 100,
+                  fin.paidByAhmedAllExpenses / 100,
                   fin.ahmedTotalShareOfShared / 100,
                   fin.ahmedPersonalSpentPiasters / 100
                 ],
-                backgroundColor: '#933AC1',
+                backgroundColor: '#38BDF8',
                 borderRadius: 6
               },
               {
                 label: appState.trip.travelers.mostafa.name,
                 data: [
-                  fin.paidByMostafaSharedOnly / 100,
+                  fin.paidByMostafaAllExpenses / 100,
                   fin.mostafaTotalShareOfShared / 100,
                   fin.mostafaPersonalSpentPiasters / 100
                 ],
-                backgroundColor: '#FF8F4D',
+                backgroundColor: '#FACC15',
                 borderRadius: 6
               }
             ]
@@ -4399,7 +4595,7 @@
     // =========================================================================
     // 13. AUTOMATED 8 FINANCIAL SCENARIOS VERIFICATION ENGINE (SECTION 18)
     // =========================================================================
-    function runAllEightScenariosTest() {
+    function runAllEightScenariosTest(silent = false) {
       const results = [];
 
       // Scenario 1: Ahmed pays 500 EGP for a shared expense -> Mostafa owes Ahmed 250 EGP.
@@ -4471,9 +4667,9 @@
       results.push({
         num: 6,
         title: 'السيناريو 6: المحفظة المشتركة تدفع 400 جنيه لمصروف مشترك',
-        expected: 'حصة أحمد 200 جنيه وحصة مصطفى 200 جنيه، ورصيد المحفظة المشتركة المتبقي 1,600 جنيه',
-        actual: `حصة أحمد: ${formatEGP(s6.ahmedTotalShareOfShared)} | حصة مصطفى: ${formatEGP(s6.mostafaTotalShareOfShared)} | رصيد المحفظة: ${formatEGP(s6.walletMap['shared_wallet'].currentBalancePiasters)}`,
-        passed: s6.ahmedTotalShareOfShared === toPiasters(200) && s6.mostafaTotalShareOfShared === toPiasters(200) && s6.walletMap['shared_wallet'].currentBalancePiasters === toPiasters(1600)
+        expected: 'كل واحد نصيبه 200، والفلوس كانت فلوس أحمد ← مصطفى عليه 200 لأحمد، ورصيد المحفظة 1,600',
+        actual: `نصيب أحمد: ${formatEGP(s6.ahmedTotalShareOfShared)} | نصيب مصطفى: ${formatEGP(s6.mostafaTotalShareOfShared)} | لأحمد: ${formatEGP(s6.ahmedNetCreditAgainstMostafaPiasters)} | المحفظة: ${formatEGP(s6.walletMap['shared_wallet'].currentBalancePiasters)}`,
+        passed: s6.ahmedTotalShareOfShared === toPiasters(200) && s6.mostafaTotalShareOfShared === toPiasters(200) && s6.ahmedNetCreditAgainstMostafaPiasters === toPiasters(200) && s6.walletMap['shared_wallet'].currentBalancePiasters === toPiasters(1600)
       });
 
       // Scenario 7: Simultaneous transactions with unique client_tx_id idempotency deduplication
@@ -4503,6 +4699,34 @@
         passed: s8.ahmedNetCreditAgainstMostafaPiasters === toPiasters(300)
       });
 
+      // Scenario 9: refund of a shared expense received by Ahmed
+      const s9 = computeTripFinancials([
+        { txType: 'expense', status: 'confirmed', amountPiasters: toPiasters(600), payer: 'ahmed', splitMethod: '50_50', shares: { ahmed: toPiasters(300), mostafa: toPiasters(300) }, occurredAt: '2026-11-07T10:00' },
+        { txType: 'adjustment', status: 'confirmed', adjustmentKind: 'refund_to_ahmed', amountPiasters: toPiasters(200), occurredAt: '2026-11-07T12:00' }
+      ]);
+      results.push({
+        num: 9,
+        title: 'السيناريو 9: أحمد دفع 600 مشترك، ورجع له 200 استرداد',
+        expected: 'المصاريف تبقى 400 ومصطفى عليه 200 بس (300 − 100)',
+        actual: `المصاريف: ${formatEGP(s9.totalExpensesPiasters)} | لأحمد: ${formatEGP(s9.ahmedNetCreditAgainstMostafaPiasters)}`,
+        passed: s9.totalExpensesPiasters === toPiasters(400) && s9.ahmedNetCreditAgainstMostafaPiasters === toPiasters(200)
+      });
+
+      // Scenario 10: both deposit, wallet pays, Mostafa withdraws more than his money
+      const s10 = computeTripFinancials([
+        { txType: 'deposit', status: 'confirmed', amountPiasters: toPiasters(1000), payer: 'ahmed', walletCode: 'shared_wallet', occurredAt: '2026-11-07T09:00' },
+        { txType: 'deposit', status: 'confirmed', amountPiasters: toPiasters(1000), payer: 'mostafa', walletCode: 'shared_wallet', occurredAt: '2026-11-07T09:05' },
+        { txType: 'expense', status: 'confirmed', amountPiasters: toPiasters(600), payer: 'shared_wallet', splitMethod: '50_50', shares: { ahmed: toPiasters(300), mostafa: toPiasters(300) }, occurredAt: '2026-11-07T13:00' },
+        { txType: 'withdrawal', status: 'confirmed', amountPiasters: toPiasters(1000), payer: 'mostafa', walletCode: 'shared_wallet', occurredAt: '2026-11-07T20:00' }
+      ]);
+      results.push({
+        num: 10,
+        title: 'السيناريو 10: كل واحد حط 1000، اتصرف 600 بالنص، ومصطفى سحب 1000',
+        expected: 'لكل واحد 700 في المحفظة؛ مصطفى سحب 300 من فلوس أحمد ← مصطفى عليه 300، والرصيد 400',
+        actual: `لأحمد: ${formatEGP(s10.ahmedNetCreditAgainstMostafaPiasters)} | المحفظة: ${formatEGP(s10.walletMap['shared_wallet'].currentBalancePiasters)}`,
+        passed: s10.ahmedNetCreditAgainstMostafaPiasters === toPiasters(300) && s10.walletMap['shared_wallet'].currentBalancePiasters === toPiasters(400)
+      });
+
       const out = document.getElementById('scenariosVerificationOutput');
       out.innerHTML = results.map((r) => `
         <div class="bg-bgPrimary p-3.5 rounded-xl border ${r.passed ? 'border-mintSuccess/50' : 'border-coralDanger'} space-y-1.5 text-xs">
@@ -4517,7 +4741,13 @@
         </div>
       `).join('');
 
-      showToast('تم التحقق من نجاح جميع السيناريوهات المحاسبية الـ 8 بنسبة 100%', 'success');
+      const passedCount = results.filter((r) => r.passed).length;
+      if (!silent) {
+        showToast(passedCount === results.length
+          ? `نجحت كل الاختبارات (${passedCount}/${results.length}) ✅`
+          : `فشل ${results.length - passedCount} اختبار من ${results.length} ❌`, passedCount === results.length ? 'success' : 'error');
+      }
+      return passedCount === results.length;
     }
 
     // =========================================================================
@@ -4723,6 +4953,7 @@
     }
 
     function loadCairoDemoDataWithConfirm() {
+      if (!confirm('ده هيمسح كل العمليات والأماكن الحالية ويرجّع البيانات النموذجية. متأكد؟ (خد نسخة احتياطية الأول)')) return;
       appState = buildInitialCairoTripState();
       saveStateToStorage(true);
       renderAllViews();
@@ -4875,7 +5106,7 @@
       else if (subName === 'wallets') renderWalletsSubtab();
       else if (subName === 'reports') renderAnalyticsSubtab();
       else if (subName === 'audit') renderAuditLogSubtab();
-      else if (subName === 'lab') runAllEightScenariosTest();
+      else if (subName === 'lab') runAllEightScenariosTest(true);
       else if (subName === 'settings') populateSettingsForm();
     }
 
@@ -5003,6 +5234,10 @@
             lines.push(`${i + 1}. إيداع: ${tx.title} (*${formatEGP(tx.amountPiasters)}*)`);
           } else if (tx.txType === 'settlement') {
             lines.push(`${i + 1}. تسوية: ${tx.title} (*${formatEGP(tx.amountPiasters)}*)`);
+          } else if (tx.txType === 'withdrawal') {
+            lines.push(`${i + 1}. سحب من المحفظة: ${tx.title} (*${formatEGP(tx.amountPiasters)}*)`);
+          } else if (tx.txType === 'adjustment') {
+            lines.push(`${i + 1}. ${tx.title} (*${formatEGP(tx.amountPiasters)}*)`);
           }
         });
       }
@@ -5012,7 +5247,8 @@
       lines.push(`• إجمالي المصاريف: ${formatEGP(periodFin.totalExpensesPiasters)}`);
       lines.push(`• دفع ${ahmedName}: ${formatEGP(periodFin.paidByAhmedAllExpenses)}`);
       lines.push(`• دفع ${mostafaName}: ${formatEGP(periodFin.paidByMostafaAllExpenses)}`);
-      lines.push(`• حصة ${mostafaName} من المشترك: ${formatEGP(periodFin.mostafaTotalShareOfShared)}`);
+      lines.push(`• نصيب ${ahmedName}: ${formatEGP(periodFin.ahmedTotalShareOfShared)}`);
+      lines.push(`• نصيب ${mostafaName}: ${formatEGP(periodFin.mostafaTotalShareOfShared)}`);
       lines.push(`────────────────────`);
 
       const netP = overallFin.ahmedNetCreditAgainstMostafaPiasters;
@@ -5069,7 +5305,6 @@
     window.addEventListener('DOMContentLoaded', () => {
       syncDateInputsWithState();
       renderAllViews();
-      runAllEightScenariosTest();
       document.addEventListener('visibilitychange', () => {
         if (!document.hidden) syncLiveDateIfDayChanged();
       });
